@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>方块与王冠　实机与配置 0.3.6</title>
+<style>
+:root{--ink:#35251a;--guild:#21504b;--gold:#dfbf7f;--page:#f8e6c3;--width:min(94%,1300px);--art:url("BlockCrown/src/main/resources/assets/blockcrown/textures/gui/vellum.png");--ui:system-ui,"Microsoft Yahei",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:#211913;color:var(--page);font:17px/1.7 "Noto Serif SC","Songti SC",SimSun,serif}
+header{background:#291e18 var(--art) top center/100% 420%;border-bottom:4px double #a4804a}
+h1,h2,h3,p,figure{margin:0}main,.box,footer{width:var(--width);margin:auto}
+.box,nav,.ribbon,.chap,.tools{display:flex;align-items:center;flex-wrap:wrap}
+.box{padding:20px 0;gap:14px}h1{font-size:clamp(27px,3vw,42px);letter-spacing:.09em;line-height:1.45}
+h1 span{font-weight:400;font-size:.45em;letter-spacing:.15em;color:#ebcb93;white-space:nowrap}
+a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.25em;text-decoration-color:#a38c65}
+a:hover{color:#fff}nav{gap:19px;margin-left:auto;color:#f4d49e;font-size:16px}
+.stamp{display:inline-block;flex-shrink:0;background:url("BlockCrown/src/main/resources/assets/blockcrown/textures/gui/crests.png") no-repeat;background-size:1000% 800%;width:1.8em;height:1.8em;vertical-align:middle}
+.seal{background-position:44.4444% 71.42857%;width:2.7em;height:2.7em}
+.ribbon{justify-content:space-between;gap:4px 20px;color:#e1cba5;letter-spacing:.06em;font:14px/1.6 var(--ui);padding:20px 0 14px}
+.layout{display:grid;grid-template-columns:1.85fr 1fr;align-items:stretch;border:1px solid #917146;background:#100e0c;box-shadow:0 12px 35px #120d09}
+figure{position:relative;min-width:0;display:flex;flex-flow:column;justify-content:center}
+figure a{display:block;position:relative;width:100%}figure img{display:block;width:100%;height:auto;aspect-ratio:8/5}
+figcaption{padding:.85em 1.2em;color:#e2cda8;font-size:15px;display:flex;align-items:baseline;gap:5px 14px;justify-content:space-between;flex-wrap:wrap}
+figcaption span{font-size:14px;color:#c5b498}
+aside{background:#e9d1a8 var(--art) center bottom/100% 134%;color:var(--ink);min-width:0;padding:15px clamp(16px,2vw,28px);display:flex;flex-direction:column;justify-content:center}
+h2{font-size:24px;letter-spacing:.09em}
+fieldset{padding:0;border:none;min-width:0;margin:0}
+legend{font-size:22px;font-weight:bold;letter-spacing:.09em;margin-bottom:8px;padding:0}
+.pick{display:flex;gap:13px;align-items:center;padding:9px 14px;position:relative;cursor:pointer;border:1px solid transparent;border-top-color:#ac8a58}
+.pick:last-child{border-bottom-color:#ac8a58}
+.pick:hover{background:#fff5}
+.pick:has(:checked){background:#264841;color:#fff4d6;border-color:#193b36;outline:1px solid #c5a76b;outline-offset:-5px}
+.pick:has(:focus-visible){outline:3px solid #b46915;outline-offset:1px}
+.pick input{margin-left:auto;width:17px;height:17px;flex-shrink:0;accent-color:#ffe3a9}
+.pick b{display:block;font-size:18px;line-height:1.6}
+.pick small{display:block;font:13px/1.65 var(--ui)}
+.pick .stamp{width:2.3em;height:2.3em}
+.war{background-position:0% 57.14285%}.swift{background-position:55.5555% 57.14285%}.road{background-position:22.22222% 57.14285%}
+.atelier{cursor:pointer;display:flex;align-items:center;gap:11px;padding:9px 5px 9px 9px;border-bottom:1px solid #a58756}
+.atelier img{width:43px;height:43px;flex-shrink:0;box-shadow:0 0 0 2px #e7cf97,0 0 0 3px #836536}
+.atelier b{color:#224d42;font-size:17px;letter-spacing:.04em}
+.atelier small{display:block;font:13px/1.5 var(--ui)}
+.atelier input{margin-left:auto;flex-shrink:0;accent-color:#225247;width:19px;height:19px}
+.atelier:hover{background:#fff3}.atelier:has(:focus-visible){outline:2px solid #815120}
+#detail{font:14px/1.7 var(--ui);margin:11px 0 10px;min-height:5.1em}
+.loom{display:flex;gap:16px 24px;justify-content:space-between;align-items:center;padding:17px 22px;background:#152c28;border:1px solid #967442;border-top:0}
+.loom b{font-size:19px;color:#f4d599;font-weight:700;letter-spacing:.1em;white-space:nowrap}
+.loom p{font:15px/1.8 var(--ui);color:#dcd5bc;margin-right:auto}.loom a{white-space:nowrap;font-size:16px}
+@media(max-width:850px){.loom{flex-wrap:wrap;gap:6px;align-items:baseline;padding:14px 17px}.loom p{order:2;flex-basis:100%}.loom a{margin-left:auto}}
+
+#path{min-width:0;width:100%;font:13px/1.6 Consolas,monospace;color:var(--ink);background:#fff2ce90;border:1px solid #92784f;padding:6px 9px;text-overflow:ellipsis}
+.tools{gap:7px 15px;margin-top:10px;font-size:15px;font-weight:bold}
+aside a:hover{color:#812d14}button{color:#ffedc7;background:#73321f;border:1px solid #511c0d;outline:1px solid #c9985b;outline-offset:-4px;font-family:inherit;font-size:16px;font-weight:700;line-height:1.45;padding:11px 17px;cursor:pointer}
+button:hover{background:#884025}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #f1ae45;outline-offset:1px}
+#notice{font:13px/1.7 var(--ui);margin-top:7px}
+.chap{gap:12px;padding:26px 0 12px;color:#e4c892}.chap:after{content:"";height:1px;background:#776044;flex:1}
+.how{display:grid;grid-template-columns:1fr 1fr 1fr;gap:clamp(20px,4vw,55px);padding-bottom:24px}
+.how h3{font-size:19px;letter-spacing:.06em;color:#f8e6c3;margin-bottom:7px}
+.how p{font:15px/1.95 var(--ui);color:#deceb6}
+kbd{font:600 14px/1.6 Consolas,monospace;background:#46382b;color:#ffe2a7;border:1px solid #776044;padding:.02em .36em}
+footer{border-top:1px solid #766046;color:#bdaa90;font:14px/1.8 var(--ui);padding:16px 0 26px}
+@media(max-width:1030px){.layout{grid-template-columns:1.33fr 1fr}aside{font-size:16px}.pick{padding:9px;gap:9px}.pick b{font-size:16px}}
+@media(max-width:840px){:root{--width:min(92%,680px)}.layout,.how{grid-template-columns:1fr}.box{gap:10px}nav{margin-left:0;width:100%}figure{justify-content:start}.how{gap:17px}#detail{min-height:0}figcaption{font-size:14px}}
+@media(max-width:560px){nav{gap:8px 11px}nav a{white-space:nowrap}}
+@media(max-width:480px){h1 span{display:block}.ribbon{font-size:12px}.box{padding:14px 0}nav{font-size:14px;gap:7px 10px}.pick small{font-size:12px}figcaption{gap:3px 10px}#stillCaption span,#filmCaption span{order:1;flex-basis:100%}.tools{font-size:14px;gap:8px 12px}#copy{padding-inline:13px}legend{font-size:21px}}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.checks .atelier{min-width:0;position:relative;gap:9px;border:1px solid #a48756;padding:9px;line-height:1.35}
+.checks .atelier:has(:checked){box-shadow:inset 0 0 0 2px #ebe1b5;background:#fff4d03d;border-color:#746035}
+.checks .atelier input{position:absolute;top:5px;right:5px;width:16px;height:16px;margin:0}
+.checks .atelier img{width:33px;height:33px;image-rendering:pixelated}
+.checks .atelier img.face{background:#452b21}
+.checks .atelier b{font-size:15px;letter-spacing:0}
+.checks .atelier small{font-size:12px;margin-top:2px}
+@media(max-width:1210px) and (min-width:841px),(max-width:430px){.checks .atelier{gap:7px;display:grid;grid-template-columns:1fr}.checks .atelier input{right:8px;top:14px;width:19px;height:19px}}
+.modes{display:flex;justify-content:center;align-items:center;gap:5px;border-bottom:1px solid #584630}
+.modes button,.modes a{display:inline-flex;width:auto;white-space:nowrap;flex:0 0 auto;justify-content:center;align-items:center;border:0;outline:0;border-bottom:2px solid transparent;line-height:1.45;font-size:16px;color:#ceb995;text-decoration:none;padding:11px 18px;font-weight:600;background:transparent;gap:8px}
+.modes .playing,.modes button:hover,.modes a:hover{border-bottom-color:#e9bf78;color:#fff2c5;background:#33271b}
+.modes :focus-visible{outline:2px solid #edb158;outline-offset:-3px}
+.modes img{height:24px;width:24px;image-rendering:pixelated;aspect-ratio:1}
+figure video{width:100%;max-width:100%;height:auto;aspect-ratio:8/5;background:#100e0c}
+[hidden]{display:none!important}
+figure figcaption a{width:auto;display:inline}
+figure{align-self:stretch}
+.loom+.loom{border-top:0}.loom+.loom+.loom{background:#36281e}
+@media(max-width:480px){.modes{justify-content:space-evenly;gap:0}.modes button,.modes a{padding:10px 6px;font-size:14px;gap:4px}.modes img{width:19px;height:19px}}
+#peopleCaption{padding:.5em .85em;gap:6px 14px;align-items:center}
+#castNames{display:grid;width:100%;grid-template-columns:repeat(4,minmax(0,1fr));padding:0 0 7px;border-bottom:1px solid #473925}
+#castNames a{text-align:center;font-weight:bold;line-height:1.45;letter-spacing:.05em;padding:.22em 0;font-size:15px;color:#eed398}
+#castNames a+a{border-left:1px solid #49351c}
+#castNames a:hover{color:#fff3bf}
+#castOptions{display:flex;gap:4px;align-items:center}
+@media(max-width:483px){#castNames a{font-size:13px;letter-spacing:0}}
+#castOptions button{font-size:15px;outline:0;background:#1d1914;color:#cdb998;border:1px solid #59442f;padding:4px 10px}
+#castOptions button[aria-pressed=true],#castOptions button:hover{color:#fff0c4;border-color:#dab169;background:#45301c}
+#castOptions button:focus-visible{outline:2px solid #edb158;outline-offset:1px}
+#peopleCaption span{color:#d6be94}
+@media(max-width:622px),(min-width:841px) and (max-width:1030px){
+  #castOptions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;gap:5px}
+  #castOptions button{padding:6px 1px}
+  #peopleCaption span{font-size:13px}
+}
+@media(max-width:510px){.modes{gap:0;justify-content:space-evenly}.modes button,.modes a{font-size:14px;gap:5px;padding:10px 5px}.modes img{height:18px;width:18px}#castOptions button{font-size:14px;padding:6px 1px}}
+@media(max-width:380px){.modes img{display:none}.modes button,.modes a{padding-inline:3px;font-size:13px}#peopleCaption{padding:.55em .7em}#castOptions{gap:5px}#castOptions button{padding-inline:1px}}
+.modes{gap:2px}.modes button,.modes a{padding-inline:clamp(8px,1.25vw,20px)}
+.modes button:has(span){gap:0}
+.guide{background:#423121}
+@media(max-width:1030px) and (min-width:841px), (max-width:610px){
+  .modes button,.modes a{padding:11px 8px;font-size:15px}.modes img{display:none}
+}
+@media(max-width:472px){
+  .modes button span,.modes .arrow{display:none}
+  .modes button,.modes a{padding:11px 4px;font-size:14px}
+  #fieldCaption span{order:1;flex-basis:100%}
+}
+@media(max-width:342px){.modes button,.modes a{font-size:13px;word-spacing:0;padding-inline:2px}}
+#field::cue{font-family:system-ui,"Microsoft Yahei",sans-serif;background:#15120ee0;color:#fff0c6}
+#cc{font:inherit;line-height:1.5;padding:3px 9px;outline:0;border:1px solid #735935;background:#1d1914;color:#d9c8a5}
+#cc[aria-pressed=true]{background:#f4dba2;color:#2d2114}
+#cc:focus-visible{outline:2px solid #fff3ce;outline-offset:2px}
+#fieldCaption{align-items:center}
+#chapter{min-width:6.8em}
+@media(max-width:510px){#fieldCaption{gap:9px 8px;padding:10px 12px;justify-content:space-between}#fieldCaption span{display:none}}
+
+.pace{border:1px solid #917146;border-top:0;background:#2a211a;color:#f3dab0}
+.pace summary{padding:13px 22px;cursor:pointer;line-height:1.7}
+.pace summary:hover{background:#372b23}
+.pace summary:focus-visible{outline:2px solid #dfbf7f;outline-offset:-4px}
+.pace summary b{font-size:17px;letter-spacing:.11em}
+#rate{margin-left:20px;font:14px/1.75 var(--ui);color:#e7d3b1;font-variant-numeric:tabular-nums}
+.readings{border-top:1px solid #715536;padding:14px 22px 18px}
+.readings>p{font:14px/1.8 var(--ui);color:#d6c6ae}
+.readings p>a{color:#f1d49c}
+#paceNames{font-weight:650;color:#f3dda9}
+#runs{display:grid;grid-template-columns:repeat(2,1fr);gap:12px 36px;margin:12px 0}
+.measure{color:#f7e8ca;min-width:0}
+.meet{display:flex;align-items:baseline;justify-content:space-between;gap:2px 10px;font-size:18px}
+.meet span{font:13px/1.65 var(--ui);color:#d9c197}
+.timing{display:grid;grid-template-columns:72px 1fr 74px;gap:11px;align-items:center;font:14px/1.9 var(--ui);color:#dfcfb4;font-variant-numeric:tabular-nums}
+.timing>span{height:8px;position:relative;background:#503c2a;border-radius:1px}
+.timing i{display:block;height:100%;border-radius:1px;background:#c4a471}
+.timing .p99 i{background:#7fbbab}
+.timing>span:after{content:"";width:1px;height:14px;position:absolute;left:50%;top:-3px;background:#ffedc2}
+.timing strong{text-align:right;color:#f6e0b3;font-weight:500}
+@media(max-width:810px){
+ .pace summary{padding:12px 17px}
+ #rate{margin-left:0;display:block;font-size:13px}
+ .readings{padding:13px 16px}
+ #runs{grid-template-columns:1fr}
+}
+@media(max-width:460px){.timing{column-gap:6px}.meet{flex-wrap:wrap}.timing,.readings>p{font-size:13px}.timing{grid-template-columns:63px 1fr 68px}}
+</style>
+</head>
+<body>
+<header><div class="box">
+<i class="stamp seal" aria-hidden="true"></i><h1>方块与王冠 <span>远关与故人　0.3.6</span></h1>
+<nav aria-label="本地文件"><a href="方块与王冠_开始游玩.html">试玩指南</a><a href="BlockCrown/release/gallery-0.3.6/index.html">实机图集</a><a href="BlockCrown/release/gallery-0.3.6/index.html#company">战后答话</a><a href="BlockCrown/release/人物志-0.3.6.html">人物志</a><a href="方块与王冠_游戏设计书_v0.3.6.md">设计书</a><a href="BlockCrown/README.md">按键与安装</a><a href="BlockCrown/TESTING.md">实测</a></nav>
+</div></header>
+<main>
+<div class="ribbon"><b>单人战役　／　另选配置</b><span>Minecraft 1.20.1　·　Forge 47.4.10　·　Java 17</span></div>
+<div class="layout">
+<figure>
+<div class="modes" role="group" aria-label="查看实机画面">
+<button class="playing" id="photoTab" type="button" aria-pressed="true">战场<span>实拍</span></button>
+<button id="fieldTab" type="button" aria-pressed="false">战斗短片</button>
+<button id="peopleTab" type="button" aria-pressed="false">人物<span>近照</span></button>
+<button id="filmTab" type="button" aria-pressed="false"><img src="BlockCrown/tools/emotes/waving.png" alt="">手势短片</button>
+<a href="BlockCrown/release/gallery-0.3.6/gestures.html">试轮盘<span class="arrow">↗</span></a>
+</div>
+<video controls playsinline muted hidden id="field" width="1440" height="900" preload="none" src="BlockCrown/release/gallery-0.3.6/field.mp4" poster="BlockCrown/release/gallery-0.3.6/sabre-duel-cut-0.png" aria-label="演武场过招与野战实机演示">浏览器无法播放，可用下方链接查看实录。</video>
+<video controls playsinline muted hidden id="film" width="1440" height="900" preload="none" src="BlockCrown/release/gallery-0.3.6/gestures.mp4" poster="BlockCrown/release/gallery-0.3.6/stage-emote-wave-25.png" aria-label="方块与王冠手势与村民回礼实机演示">浏览器无法播放，请在实机图集中查看神情章节。</video>
+<a href="BlockCrown/release/gallery-0.3.6/woven-company.png" id="full" title="查看实机原图"><img id="preview" src="BlockCrown/release/gallery-0.3.6/woven-company.png" width="1440" height="900" alt="赤脊镇北门外，身穿板甲的玩家准备迎战"></a>
+<figcaption id="stillCaption"><strong>赤脊镇　·　接战前</strong><span id="camera">Epic Fight ＋ Unbound</span><a href="BlockCrown/release/gallery-0.3.6/index.html?pair=城墙#compare">拖动对照材质</a></figcaption>
+<figcaption id="peopleCaption" hidden><div id="castNames" role="group" aria-label="按名字翻到对应人物志" hidden></div><div id="castOptions" role="group" aria-label="选择人物"><button type="button" data-actor="32" aria-pressed="true">手艺人</button><button type="button" data-actor="36" aria-pressed="false">守卫</button><button type="button" data-actor="24" aria-pressed="false">旅伴</button><button type="button" data-actor="8" aria-pressed="false">领主</button></div><span id="outfit" aria-live="polite"></span><a href="BlockCrown/release/gallery-0.3.6/index.html?pair=镇民#compare">看新旧面孔</a></figcaption>
+<figcaption id="fieldCaption" hidden><strong id="chapter">01　架开还击</strong><span>0.3.4 旧影　／　60 秒</span><button id="cc" aria-pressed="true" aria-controls="field" type="button" hidden>招式字幕</button><a href="BlockCrown/release/gallery-0.3.6/index.html#field">分段看招 ↗</a></figcaption>
+<figcaption id="filmCaption" hidden><strong>青禾村　·　袖口的红线</strong><span>Epic Fight ＋ Unbound　·　0.3.3 旧影</span><a href="BlockCrown/release/gallery-0.3.6/index.html?pair=记忆#compare">看桑禾的回话</a></figcaption>
+</figure>
+<aside>
+<fieldset><legend>选择战斗方式</legend>
+<label class="pick"><i class="stamp war" aria-hidden="true"></i><span><b>重甲与长枪</b><small>Epic Fight　·　Unbound</small></span><input type="radio" name="pack" value="epic" checked></label>
+<label class="pick"><i class="stamp swift" aria-hidden="true"></i><span><b>连击与光影</b><small>Better Combat　·　Reimagined</small></span><input type="radio" name="pack" value="better"></label>
+<label class="pick"><i class="stamp road" aria-hidden="true"></i><span><b>轻装上路</b><small>原版攻击　·　Embeddium</small></span><input type="radio" name="pack" value="vanilla"></label>
+</fieldset>
+<div class="checks"><label class="atelier"><img width="43" height="43" alt="" src="BlockCrown/tools/atelier/mark.png"><span><b>暮铁与亚麻</b><small>32× 材质</small></span><input type="checkbox" id="art" checked></label>
+<label class="atelier"><img width="43" height="43" class="face" alt="" src="BlockCrown/tools/emotes/salute.png"><span><b>手势与回礼</b><small>Emotecraft</small></span><input type="checkbox" id="gestures" checked></label></div>
+<p id="detail" aria-live="polite"></p>
+<input id="path" aria-label="整合包文件名，选中后显示完整路径" type="text" dir="ltr" readonly spellcheck="false">
+<div class="tools"><button id="copy" type="button">复制整合包路径</button><a id="folder" href="BlockCrown/.localbuild/本机游玩-0.3.6-暮铁与亚麻/">本机包目录</a></div>
+<p id="notice" role="status">本机已装默认组合。另建实例时在 PCL 粘贴路径。</p>
+</aside></div>
+<section class="loom guide" aria-label="演武"><b>盾前试刀</b><p>进单人世界按 <kbd>M</kbd> → <kbd>L</kbd> → <kbd>1</kbd>。等教头举刀，正对他按住右键。听见盾响，松开右键，瞄准他按左键还击。按 <kbd>M</kbd> 收操。</p><a href="BlockCrown/release/gallery-0.3.6/index.html?pair=读招#compare">看他怎么出手 ↗</a></section>
+<details id="pace" class="pace">
+<summary><b>默认组合实测　Epic Fight ＋ Unbound</b><span id="rate"></span></summary>
+<div class="readings"><p id="paceNames"></p><div id="runs"></div>
+<p>看每帧花了多久。白线对应 60 FPS，约 16.7 毫秒。99% 的帧间隔在第二条标出的时间以内。超过 33.3 毫秒时看右侧数字。</p>
+<p>本机 RTX 5070 Laptop，1440 × 900，视距 9 区块，上限 90 帧。两次取样分别有 2 匹马和 15 匹马，人数另加主角。测试时有并行负载，含截图。上方切换配置只更新预览和导入包路径。<a href="BlockCrown/TESTING.md">查看测试条件</a></p>
+</div></details>
+<section class="loom" aria-label="表情包"><b>手势与回礼</b><p><span id="gestureTip">按住 <kbd>Y</kbd> 选动作，<kbd>]</kbd> 收势。</span>独立手势包另需 Emotecraft 和 Player Animator。所有版本都能<a href="BlockCrown/release/人物志-0.3.6.html#渡口新兵/平时/朗目">试选 16 种眼型</a>。</p><a href="BlockCrown/release/BlockCrown-0.3.6-gestures.zip" download>单独取用手势包 ↓</a></section>
+<section class="loom" aria-label="材质包"><b>暮铁与亚麻</b><p>勾选后随新实例启用。已有实例可把独立材质包放进 <code>resourcepacks</code>，再到资源包页启用。同一实例的普通世界也会使用这些材质。</p>
+<a href="BlockCrown/release/BlockCrown-TwilightFlax-1.1.zip" download>单独取用材质包 ↓</a></section>
+<div class="chap"><h2>从青禾村出发</h2></div>
+<div class="how">
+<section><h3>一　选择独立实例</h3><p>在 PCL 选 <strong>BlockCrown-0.3.6</strong>。想换组合时，再将所选 ZIP 导入为独立实例，启用版本隔离。新建单人世界，种子 <kbd>143748</kbd> 对应开发世界的行军图。按 <kbd>M</kbd> 进图，按 <kbd>L</kbd> 选演武。试刀以后，用 <kbd>2</kbd> 练弓盾，<kbd>3</kbd> 练骑战。演武不消耗钱粮，也不计战损。点<a href="BlockCrown/release/gallery-0.3.6/index.html#footwork">步法对照</a>，同步看新兵、侧闪、盾墙和还击。</p></section>
+<section><h3>二　找缝衣娘，或去投军</h3><p>站稳按 <kbd>M</kbd>，按 <kbd>I</kbd> 到行装页，点「角色捏脸」。保存后按 <kbd>F</kbd> 找自己，左键点金旗骑手进村。面对桑禾，离她两三格。<span id="courtesyTip">行走时按住 <kbd>Y</kbd>，选最下方的抚胸礼。</span>右键问那件没发出去的军装。在舆图按 <kbd>J</kbd> 投军。点<a href="BlockCrown/release/gallery-0.3.6/index.html#first-march">跟桑禾走两趟军令</a>看开局实录。<kbd>F7</kbd> 在<a href="BlockCrown/release/gallery-0.3.6/index.html?pair=舆图字形#compare">像素字和宋体</a>之间切换。</p></section>
+<section><h3>三　替同袍截一刀</h3><p>亲战按 <kbd>Z</kbd> 结盾墙，<kbd>X</kbd> 冲锋。带骑枪上马，直行五格，提示就绪后按 <kbd>R</kbd> 架枪。看见敌人举刀劈向自己人，抢先打断他。战后按 <kbd>J</kbd> 看军籍，再按 <kbd>P</kbd> 找同行的旅伴。<a href="BlockCrown/release/gallery-0.3.6/index.html#company">先试试八人的战后问答</a>，或看<a href="BlockCrown/release/gallery-0.3.6/index.html?pair=主将#compare">敌我两位主将怎样记住了你</a>。</p></section>
+</div></main>
+<footer>本机包取自已安装的模组和光影，仅供自己游玩，请勿转发。旧世界升级前请先备份。也可取用<a href="BlockCrown/release/blockcrown-0.3.6.jar">单独模组</a>或<a href="BlockCrown/release/BlockCrown-0.3.6-project.zip">项目源码</a>。<a href="BlockCrown/release/SHA256SUMS-0.3.6.txt">校验值</a></footer>
+<script>
+const get=id=>document.getElementById(id);
+const profiles={
+  epic:["epic-sun","Epic Fight ＋ Unbound","F5 换视角，V 切换姿态。作战时左 Alt 锁定。O 选光影，F8 开关光影。","epic"],
+  better:["better-mist","Better Combat ＋ Reimagined","用平时的攻击键衔接招式。骑枪使用两段长枪动作。O 选光影，F8 开关光影。","better"],
+  vanilla:["vanilla-fast","原版攻击 ＋ Embeddium","直接用原版按键，保留立体盔甲、骑枪蓄势、兵种动作与所有战役内容。这一套没有额外的光影包。","fast"]
+};
+const initial=get("notice").textContent;
+const shotRoot="BlockCrown/release/gallery-0.3.6/";
+const actors=[...document.querySelectorAll("#castOptions [data-actor]")];
+const portraits={24:["桑禾","老温","苔雁","布岑"],8:["奥德里克","芮娜","灰帆·莫德","赫罗"]};
+let shown="battle", person=actors[0];
+function showPicture(){
+  const art=get("art").checked, [,name,,shot]=profiles[document.querySelector("input[name=pack]:checked").value];
+  const artShots={epic:"woven",better:"brocade",fast:"linen"};
+  const people=shown==="people";
+  const list=portraits[person.dataset.actor]||[];
+  get("castNames").hidden=!people||!list.length;
+  get("castNames").replaceChildren(...list.map(label=>{
+    const link=document.createElement("a");
+    link.textContent=label;
+    link.href="BlockCrown/release/人物志-0.3.6.html#"+encodeURIComponent(label);
+    link.title="翻到"+label+"的人物志";
+    return link;
+  }));
+  const file=people?(art?"faces":"unwoven")+"-roster-"+person.dataset.actor+"-3.png":(art?artShots[shot]:shot)+"-company.png";
+  get("camera").textContent=name+(art?" · 暮铁与亚麻":"")+(shot==="epic"&&art?" · 0.3.6":" · 0.3.4 旧影");
+  get("outfit").textContent="Unbound · "+(art?"暮铁与亚麻 · 0.3.3 旧影":"基础材质 · 0.3.4 旧影");
+  get("preview").alt=people?"赤脊镇南门 · 四位"+person.textContent+" · "+get("outfit").textContent:get("camera").textContent+" · 赤脊镇北门前的玩家与来敌";
+  get("full").href=get("preview").src=shotRoot+file;
+}
+const chapterNames=[[0,"架开还击"],[4,"举盾过早"],[7,"弓盾合练"],[11,"骑队穿阵"],[16,"城下接战"],[23,"弓手拔剑"],[27,"同袍伸手"],[29.5,"替你挡刀"],[32,"亲自截刀"],[34.5,"袖口的字"],[38.5,"她还记得"],[46.5,"阵前交锋"],[49.5,"主将邀你"],[54.5,"敌将认你"]];
+const lessons=[[0,31,"等他靠近，盯着他的右肩。"],[31,52,"刀举高了，按住右键。"],[52,80,"架开后松盾，按左键还击。"],[80,140,"一直举盾，这记重劈会把盾压下去。"],[140,178,"横移一步，让开自己的盾兵。"],[178,220,"对准空隙，松开弓弦。"],[220,262,"两翼的骑兵动了。"],[262,320,"右手边留着空鞍，靠近后右键上马。"],[320,376,"赤脊镇外　十六名部下，对面十七人。"],[376,414,"按 F5 看身后的阵型。"],[414,460,"贴近镜头的友军会暂时隐去。"],[460,500,"贴身了。射手先拿弓挡，再拔剑。"],[500,540,"有了距离，他又换回了原来的弓。"],[540,590,"看左边的步卒。他替射手截住了刀。"],[590,640,"这次敌人冲你来。右边的步卒出手了。"],[640,690,"赶在刀落下前，亲自救下射手。"],[690,770,"回到舆图按 P。桑禾想看看你的袖口。"],[770,808,"另一场仗后，桑禾提起了旧衫。"],[808,872,"你给了一束羊毛，答应从自己的军衣绣起。"],[872,930,"再打一仗，回村听听她说了什么。"],[930,990,"左边是伊蕾娜。她的枪指着奥德里克。"],[990,1037,"你在枪尖刺到主将前击中了她。"],[1037,1090,"奥德里克说，下回过桥，你跟他走头一个。"],[1090,1129,"翻到敌将那一页。"],[1129,1200,"伊蕾娜也记得那一刻。"]];
+function showLesson(){
+  const video=get("field"), toggle=get("cc");
+  function title(){
+    let part=0;
+    while(part+1<chapterNames.length&&video.currentTime>=chapterNames[part+1][0])part++;
+    get("chapter").textContent=String(part+1).padStart(2,"0")+"　"+chapterNames[part][1];
+  }
+  video.addEventListener("timeupdate",title);
+  video.addEventListener("seeked",title);
+  if(!("VTTCue" in window)||!("addTextTrack" in video))return;
+  const track=video.addTextTrack("subtitles","中文 · 出招提示","zh-CN");
+  track.mode="showing";
+  for(const [from,until,words] of lessons){
+    const cue=new VTTCue(from/20,until/20,words);
+    cue.snapToLines=false;
+    cue.line=73;
+    track.addCue(cue);
+  }
+  const sync=()=>toggle.setAttribute("aria-pressed",String(track.mode==="showing"));
+  video.textTracks.addEventListener("change",sync);
+  toggle.onclick=()=>{track.mode=track.mode==="showing"?"hidden":"showing";sync()};
+  toggle.hidden=false;
+  sync();
+}
+function setView(which){
+  shown=which;
+  const movie=shown==="film"||shown==="field";
+  for(const key of ["film","field"]){
+    get(key).hidden=get(key+"Caption").hidden=key!==shown;
+    if(key!==shown)get(key).pause();
+  }
+  get("full").hidden=movie;
+  get("stillCaption").hidden=shown!=="battle";
+  get("peopleCaption").hidden=shown!=="people";
+  for(const [item,tag] of [["photoTab","battle"],["fieldTab","field"],["peopleTab","people"],["filmTab","film"]]){
+    get(item).classList.toggle("playing",tag===shown);
+    get(item).setAttribute("aria-pressed",String(tag===shown));
+  }
+  if(movie)get(shown).play().catch(()=>{});
+  else showPicture();
+}
+get("fieldTab").onclick=()=>setView("field");
+get("photoTab").onclick=()=>setView("battle");
+get("peopleTab").onclick=()=>setView("people");
+get("filmTab").onclick=()=>setView("film");
+for(const b of actors)b.onclick=()=>{
+  person=b;
+  for(const t of actors)t.setAttribute("aria-pressed",String(t===b));
+  showPicture();
+};
+const samples={"epic-11":[{"n":"1660","seconds":"21.41","avg":"77.55","p50":"12.24","p95":"17.21","p99":"21.93","max":"32.59","over50":"0"},{"n":"1449","seconds":"29.66","avg":"48.85","p50":"19.20","p95":"27.72","p99":"33.50","max":"324.01","over50":"4"}]};
+function displayTests(){
+  const id="epic", art=true, gestures=true;
+  const pair=samples[id+"-"+(art?"1":"0")+(gestures?"1":"0")];
+  const steps=[33,80];
+  get("rate").textContent=steps.map((size,i)=>size+" 人　"+(+pair[i].avg).toFixed(1)+" FPS").join("　　 ");
+  get("paceNames").textContent=[profiles[id][1],art?"暮铁与亚麻":"基础材质",gestures?"手势与回礼":"未加手势"].join("　·　");
+  get("runs").replaceChildren(...pair.map((f,i)=>{
+    const section=document.createElement("div");
+    section.className="measure";
+    const heading=document.createElement("div");
+    heading.className="meet";
+    const title=document.createElement("b"),note=document.createElement("span");
+    title.textContent=steps[i]+" 人";
+    note.textContent=f.seconds+" 秒　最长 "+f.max+" 毫秒　超 50 毫秒 "+f.over50+" 次";
+    heading.append(title,note);
+    section.append(heading);
+    for(const [key,caption] of [["p50","一半的帧"],["p99","99% 的帧"]]){
+      const row=document.createElement("div"),bar=document.createElement("span"),amount=document.createElement("i"),value=document.createElement("strong");
+      row.className="timing";
+      amount.style.width=Math.min(100,+f[key]*3)+"%";
+      bar.className=key;
+      bar.setAttribute("aria-hidden","true");
+      bar.append(amount);
+      value.textContent=f[key]+" 毫秒";
+      row.append(caption,bar,value);
+      section.append(row);
+    }
+    return section;
+  }));
+}
+displayTests();
+function showPack(){
+  const [tag,,description]=profiles[document.querySelector("input[name=pack]:checked").value];
+  const art=get("art").checked, gestures=get("gestures").checked;
+
+  if(shown==="film"||shown==="field")setView("battle");
+  else showPicture();
+  const folder="BlockCrown/.localbuild/本机游玩-0.3.6"+(art?"-暮铁与亚麻":"")+"/";
+  const rel=folder+"BlockCrown-0.3.6-"+tag+(art?"-atelier":"")+(gestures?"-emotes":"")+".zip";
+  get("folder").href=folder;
+  get("detail").textContent=description+(gestures?(tag==="epic-sun"?"  行走时直接问候。若在战斗姿态，按 V 切回行走后再做动作。":"  进村后按住 Y 选手势。"):"  保留捏脸和角色神情。");
+  get("courtesyTip").hidden=!gestures;
+  get("gestureTip").hidden=!gestures;
+  const loc=new URL(rel,document.baseURI);
+  let path=decodeURIComponent(loc.pathname);
+  if(/^\/[A-Za-z]:\//.test(path))path=path.slice(1).replaceAll("/","\\");
+  const field=get("path");
+  field.title=path;
+  field.dataset.filename=rel.split("/").pop();
+  field.value=field.dataset.filename;
+  get("notice").textContent=initial;
+}
+document.querySelectorAll("input[name=pack],#art,#gestures").forEach(x=>x.addEventListener("change",showPack));
+get("path").addEventListener("focus",e=>{e.target.value=e.target.title;e.target.select()});
+get("path").addEventListener("click",e=>e.target.select());
+get("path").addEventListener("blur",e=>{e.target.value=e.target.dataset.filename});
+get("copy").addEventListener("click",async()=>{
+  const el=get("path"),text=el.title;
+  try{
+    await navigator.clipboard.writeText(text);
+    if(el.title===text)get("notice").textContent="已复制。请在 PCL 的文件名一栏按 Ctrl + V。";
+  }catch(e){
+    if(el.title!==text)return;
+    el.focus();el.select();get("notice").textContent="已选中完整路径，按 Ctrl + C 复制。";
+  }
+});
+window.addEventListener("pageshow",event=>{if(event.persisted)showPack()});
+document.addEventListener("visibilitychange",()=>{
+  if(document.hidden)for(const key of ["film","field"])get(key).pause();
+});
+showPack();
+showLesson();
+if(["#people","#field","#film"].includes(location.hash))setView(location.hash.slice(1));
+</script></body>
+</html>

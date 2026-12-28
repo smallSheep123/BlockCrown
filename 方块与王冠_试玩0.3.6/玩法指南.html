@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>方块与王冠　试玩指南 0.3.6</title>
+<style>
+@font-face{font-family:March;src:url("../BlockCrown/src/main/resources/assets/blockcrown/font/marches.ttf");font-weight:400 800;font-display:swap}
+*{box-sizing:border-box}html{background:#171615;color-scheme:dark;--buff:#f1d399;--gold:#cba367;--light:#fff5dc;--line:#796044;--dim:#c1b39a}
+body{margin:0;color:var(--light);font-family:system-ui,"Microsoft YaHei",sans-serif;background:radial-gradient(ellipse at 10% 13%,#42322591,transparent 64%),linear-gradient(140deg,#201d19,#101313);min-height:100vh;border-top:3px solid #b59051} button,a{font:inherit;color:inherit;touch-action:manipulation}button{cursor:pointer}a{text-underline-offset:4px;text-decoration-color:#ac8d58}a:hover{color:var(--buff)}:focus-visible{outline:3px solid #f9e292;outline-offset:3px}
+body>header,main,body>footer{width:min(93%,1420px);margin:auto}
+header{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;padding:22px 0 19px}header img{width:47px;height:47px}h1,h2,h3{font-family:March,"Songti SC",SimSun,serif;margin:0;font-weight:600;line-height:1.4}h1{color:#f7dca8;font-size:clamp(23px,2vw,35px);letter-spacing:.09em}h2{font-size:clamp(22px,2.1vw,32px)}header small,footer{color:var(--dim);font-size:.88rem}header a:first-of-type{margin-left:auto}header a{font-size:.91rem;margin-left:1em}
+.start{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:17px 22px;border:1px solid #9b8056;border-inline-start:4px solid #ddbd82;background:#233f38;color:#f5eed8;box-shadow:inset 0 0 17px #13171362}
+.start b{font-size:1.05rem;letter-spacing:.02em;color:#f8dca7}.start p{margin:5px 0 0;font-size:.92rem;line-height:1.65}.start button,.ctrl button{border:1px solid var(--line);border-radius:2px;background:#3c3226;color:var(--buff);padding:7px 15px}.start button{background:#14302c;white-space:nowrap;border-color:#c0ae83}
+.layout{display:grid;grid-template-columns:190px minmax(0,1fr);gap:20px;margin:24px auto}
+nav{display:flex;flex-direction:column;gap:3px;padding-top:2px}
+nav button{display:flex;align-items:center;gap:14px;width:100%;border:1px solid transparent;border-bottom-color:#514635;background:none;color:#dccbb0;text-align:left;padding:12px 13px}nav button i{font:normal .83em Georgia,serif;letter-spacing:.08em;color:#bc9a62}nav button[aria-current]{border-color:#a48351;color:#fff0c9;background:linear-gradient(90deg,#69442c,#392b1e);box-shadow:inset 3px 0 #d5af65}button:hover{filter:brightness(1.22);background-color:#493525}
+.spread{min-width:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(254px,26%);align-items:start;gap:20px}figure{margin:0;min-width:0;background:#131514;border:1px solid #917143;padding:5px;box-shadow:0 17px 26px #0003}figure a{display:block;position:relative;background:#121312}#still{display:block;width:100%;height:auto;aspect-ratio:1.6;object-fit:contain}figcaption{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:10px 7px 5px;font-size:.91rem;color:var(--buff);line-height:1.55}.ctrl{display:flex;align-items:center;gap:9px;white-space:nowrap}.ctrl button{padding:3px 11px;font-size:18px}.ctrl span{font:normal 15px Georgia,serif;letter-spacing:.08em;color:#ede0c6}
+article{padding:9px 0 0}article p{color:#ebdecb;font-size:1rem;line-height:1.91;text-wrap:pretty}#keys{display:flex;align-items:center;gap:.55em;margin-bottom:17px;font-size:.87rem;color:var(--dim)}kbd{display:inline-block;background:#392e21;color:#ffe09f;border:1px solid #91774f;border-radius:3px;font:600 1em/1.55 Consolas,monospace;padding:0 .44em;box-shadow:0 2px #5d482b}
+#notes{font-size:.91rem;color:var(--dim);border-top:1px solid var(--line);padding-top:1em}#more{color:#d7b06c;font-size:.86rem}#detail{display:block;align-self:start;width:fit-content;margin:.8em 0 0;font-size:.92em;color:#ffe0a1;text-underline-offset:.28em}.reading{font-size:.95rem;display:flex;align-items:center;gap:9px 24px;flex-wrap:wrap}.reading a{color:#f1d29e;text-underline-offset:.25em}
+.help{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #8a714f;padding-top:18px;gap:2rem}.help h3{font-size:18px;color:var(--buff)}.help p,footer{line-height:1.8;font-size:.88rem;color:#cebea5}.help p{margin:8px 0}footer{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:1rem 0 2.4rem;margin-top:14px!important;border-top:1px solid #514635}footer a,.help a{color:#ffe5b4}strong{color:var(--buff)}
+@media(max-width:1250px){.spread{display:flex;flex-direction:column;gap:10px}article{display:grid;gap:4px 22px;grid-template-columns:1fr 1fr}#keys{margin:2px 0 5px;grid-column:1/-1}article h2{grid-column:1/-1}article p{margin:5px 0}#notes{border:0;border-left:1px solid #705539;padding:0 0 0 1.2em}.layout{grid-template-columns:176px minmax(0,1fr)}figure{width:100%}}
+@media(max-width:880px){.start{padding:12px 15px}.layout{display:block;margin:12px 0}nav{display:grid;grid-template-columns:repeat(5,1fr);margin-bottom:12px}nav button{padding:9px 2px;justify-content:center;font-size:14px}nav button i{display:none}.help{gap:1rem}header{gap:9px;padding:13px 0}header img{width:32px;height:32px}header a{margin-left:.5em}header small{display:none}}
+@media(max-width:615px){.start{align-items:start;flex-direction:column;gap:7px}.start button{padding:4px 9px;font-size:.85rem}.start p{font-size:.85rem}header a{font-size:13px;margin:0}header{gap:8px}header h1{font-size:22px}header img{width:26px;height:26px}.help{grid-template-columns:1fr;gap:7px}article{display:block;padding-top:0}#keys{margin-bottom:8px}.layout{margin-bottom:18px}article p{font-size:.96rem}#notes{margin:12px 0;padding-left:10px}#more{display:none}figcaption{font-size:13px;padding:7px 2px 2px;gap:4px}.ctrl{gap:5px}.ctrl button{padding:2px 8px}.ctrl span{font-size:13px}nav button{font-size:clamp(10px,3.12vw,14px);white-space:nowrap}figure{padding:3px}}
+@media(max-width:390px){header a:first-of-type{display:none}header a{margin-left:auto}nav{grid-template-columns:repeat(4,1fr)}}
+</style></head><body>
+<header><img alt="" src="../BlockCrown/tools/atelier/mark.png"><h1>方块与王冠</h1><small>试玩指南　0.3.6</small><a href="../BlockCrown/README.md">操作手册</a><a href="../BlockCrown/release/人物志-0.3.6.html">人物志</a></header>
+<main>
+<div class="start"><div><b>PCL　/　BlockCrown-0.3.6</b><p>选择同名实例，新建单人世界。<span style="white-space:nowrap">进游戏按 <kbd>M</kbd>。</span>种子可以留空，填 <strong>143748</strong> 可重现实测地形。</p></div><button id="copy">复制实例名</button></div>
+<div class="layout">
+<nav aria-label="选择要看的玩法" id="chapters"></nav>
+<div class="spread">
+<figure><a id="full" target="_blank" rel="noopener" title="新窗口看原图"><img id="still" width="1440" height="900" alt=""></a>
+<figcaption><span id="cap" aria-live="polite"></span>
+<span class="ctrl"><button id="prev" aria-label="上一张">‹</button><span id="count"></span><button id="next" aria-label="下一张">›</button></span></figcaption></figure>
+<article><div id="keys"></div><h2 id="heading"></h2><p id="body"></p><p id="notes"></p><span id="more">点画面看原图，按左右键翻图。</span><a href="../BlockCrown/release/gallery-0.3.6/index.html#guide" id="detail">查看完整实机步骤</a></article>
+</div></div>
+<div class="help">
+<section><h3>找不到实例</h3><p>到 PCL 的版本列表刷新，确认使用本机 Minecraft 目录。仍没有时，把 <a href="./01-战斗与光影-BlockCrown-0.3.6.zip">战斗与光影 ZIP</a> 拖入启动器，单独导入。包内已含模组。</p></section>
+<section><h3>想换战斗方式</h3><p>本机实例用 Epic Fight，按 <kbd>V</kbd> 切换姿态，<kbd>F8</kbd> 切换光影。<a href="./02-流畅战斗-BlockCrown-0.3.6.zip">流畅战斗 ZIP</a> 使用 Better Combat 和 Embeddium，不开光影。两套请分开装。</p></section>
+<section><h3>保存战役</h3><p>退出前先回主世界。按原来的账号进入同一个存档，按 <kbd>M</kbd> 继续。升级旧世界前先备份整个存档。图中的战况与人物取自不同的测试存档。</p></section>
+</div><div class="reading" role="navigation" aria-label="更多资料"><a href="../方块与王冠_实机与配置.html">战斗短片与整合包配置</a><a href="../BlockCrown/release/gallery-0.3.6/index.html">实机图册</a><a href="../方块与王冠_游戏设计书_v0.3.6.md">游戏设计书</a></div></main>
+<footer><span>Minecraft Java 1.20.1　／　Forge 47.4.10　／　Java 17</span><span>本机整合包仅供个人使用　<a href="../BlockCrown/release/blockcrown-0.3.6.jar">单独取用模组</a></span></footer>
+<script>
+"use strict";
+const slides=[["start","初到青禾村","从行军图出发","M","按 M 展开行军图。按 F 找到带金旗的队伍，点「步行进村」。点远方可以先看看地势，右键才会下达行军命令。","站稳、下马，关掉其他菜单再开图。按 M 从街上回来。",[["formal-map","按 M 展开行军图"],["formal-focus","F 找到带金旗的队伍"],["formal-foot","青禾村　步行进村"],["formal-relief","按 V 切换纸面和立体沙盘"],["vista-flax-1-gate","从城门俯瞰赤脊镇"],["vista-flax-1-street","进城看街巷与城墙"]]],["army","招兵与晋升","带上村里的民兵","M B","在友好村镇开军伍页，查看可招人数、日饷和军粮。选中一名士兵，翻看装备、经历与晋升的去向。","Shift 加点击可批量招募或晋升。想加入一国军队，回图按 J 查看军役。",[["roster-profile","查看士兵的装备与经历"],["roster-line-active","对照衣甲和兵种"],["roster-promoted","一名士兵晋升之后"]]],["practice","第一场演武","先练一次架开还击","M L 1","面对教头，等他举刀再按住右键。听到盾响，松开右键，按左键还击同一个人。换到第二场可以练弓，第三场练骑兵。","演武借用装备，不计入战损。按一次 M 离开。真正交战时连按两次 M 会确认撤退。",[["school-open","打开演武场"],["school-answer","盾前试刀"],["school-riders","骑队穿阵"],["cavalry-running","野战中的骑兵"]]],["house","买房与收养","想住下来，先找一处房子","M U","选家宅，查看住处与收养。在安全城镇，180 银可以买下现成的房屋。独自置业也能收养，先去打听，了解孩子的年纪、名字和心愿，决定好再签字。","可以考虑收养 6 岁、10 岁或 14 岁的孩子。签字后，约好的孩子会在 14 天后到家。",[["银杉镇的家宅入口","在银杉镇找住处"],["买下银杉镇的屋子","买屋前核对花费"],["安生的心愿","先听孩子的心愿"],["收养安生","确认收养"],["安生在家","回家探望安生"]]],["ties","相识与婚姻","婚期可以留空","M P","从人物页找到亲友，到对方所在的聚落见面。双方有意，可以订婚，日子留着以后商量。要办婚礼时，回到 U 的婚恋页，决定地点和宴席。","两人可以只签婚书。婚后可暂不谈孩子，或约定不要孩子。以后改变想法，仍能再商量。",[["婚恋名录","从名录找人"],["订婚暂不定期","与洛缇订婚，先不定日子"],["只签婚书","两人签婚书"],["约定不要孩子","决定是否要孩子"],["商量分居","商量分开住一段日子"]]],["kids","孩子的打算","先听听孩子想学什么","M U","进家宅，点孩子的名字。近况、学艺、去留和闲谈各自独立。可以先听心愿，再请人教，也可以让孩子等几年。兄弟姐妹分别决定。","9 岁起可学艺，学了手艺的孩子满 14 岁可商量去留。16 岁后，即便没有拜师，也可以挑一门营生。任职和代掌王印另行决定。",[["安生谈学艺","安生想学骑术"],["安生学做账房","与安生商量学做账房"],["安生近况","看看孩子现在的住处"],["询问心事","私下谈谈心事"],["今后打算","长大后的选择"]]],["trade","跑一趟生意","看整单能赚多少","M","打开集市，比较货源、目的地与整批成交价。先留足军粮和军饷，再买第一批货。到了目的地还要看商人的现钱和空仓。","途中遇到战火，原先的买家可能闭市。货还在行囊里，换座开市的城镇再谈。",[["fair-route","选一条商路"],["fair-buy","核对进货单"],["fair-settled","到达后结账"]]],["parley","拜访领主","带着条件去交涉","M P","选一位领主，看他如今身在何处。追踪可以帮你找到军团，见了面再决定要谈什么。对方的处境、性格和你过去的选择都会影响开价。","想投效军团，记得回 J 查看军籍。碰上拦路的军队，也可以先看对方愿不愿谈。",[["parley-lord","领主的条件"],["parley-counter","还价"],["parley-oath-review","确认誓约"]]],["siege","攻城与守城","先看城门，再看援军","M","参与围城后，检查军粮、守军和援军抵达的时间。进场看军令栏，先让盾兵掩护，再决定攻门或攀墙。守城方要看住门闩和梯口。","战役区禁止挖墙、垫土。看准现场提示再按 R 操作器械。H 选队，G 换令，X 冲锋，Z 盾墙。",[["battery-flight","城下的投石器"],["gatehouse-breach","破门后的争夺"],["latch-sentry","守住门洞"]]],["sea","从港口出海","上船以前先看航路","M","去港口查看码头和可走的航路。算好要带的人、货与船费，再选目的港。海上遇敌时先看距离和舷向，靠近后才有机会搭钩接舷。","甲板上的操作以军令栏为准。返港后核对伤亡、货损和俘虏。",[["naval-wharf","查看码头"],["naval-helm","掌舵交战"],["naval-boarding","搭钩接舷"]]]];
+const node=id=>document.getElementById(id);
+let chapter=0, frame=0;
+function photo(i){
+ const list=slides[chapter][6];
+ frame=(i+list.length)%list.length;
+ const [key,title]=list[frame], folder=/^[a-z]/.test(key)?"实景":"对白";
+ node("cap").textContent=title;
+ node("still").alt=title;
+ node("full").href=node("still").src="../BlockCrown/preview/0.3.6/"+folder+"/"+key+".png";
+ node("count").textContent=(frame+1)+" / "+list.length;
+}
+function select(){
+ const hash=location.hash.slice(1);
+ chapter=Math.max(0,slides.findIndex(c=>c[0]===hash));
+ const [id,topic,heading,keys,body,note]=slides[chapter];
+ node("keys").textContent="从主世界按";
+ for(const k of keys.split(" ")){let key=document.createElement("kbd");key.textContent=k;node("keys").append(key)}
+ node("heading").textContent=heading;
+ node("body").textContent=body;
+ node("notes").textContent=note;
+ const toChapter={start:"guide",army:"army",practice:"field",house:"homes",ties:"meeting",kids:"children",trade:"trade",parley:"negotiation",siege:"fortress",sea:"fleet"};
+ node("detail").hash="#"+toChapter[id];
+ node("detail").textContent=id==="practice"?"看演武与野战短片（0.3.4）":"查看实机图册 › "+topic;
+ [...node("chapters").children].forEach((c,i)=>{if(i===chapter)c.setAttribute("aria-current","page");else c.removeAttribute("aria-current")});
+ photo(0);
+}
+slides.forEach(([id,name],i)=>{
+ const link=document.createElement("button"),ix=document.createElement("i");
+ ix.textContent=String(i+1).padStart(2,"0");
+ link.append(ix,document.createTextNode(name));
+ link.onclick=()=>{if(location.hash==="#"+id)select();else location.hash=id};
+ node("chapters").append(link);
+});
+node("prev").onclick=()=>photo(frame-1);node("next").onclick=()=>photo(frame+1);
+window.addEventListener("hashchange",select);
+window.addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();photo(frame+(e.key==="ArrowLeft"?-1:1))}});
+node("copy").onclick=async()=>{const label="BlockCrown-0.3.6";try{await navigator.clipboard.writeText(label);node("copy").textContent="已复制"}catch{node("copy").textContent=label;const r=document.createRange();r.selectNodeContents(node("copy"));getSelection().removeAllRanges();getSelection().addRange(r)}};
+select();
+</script></body></html>
