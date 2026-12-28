@@ -1,0 +1,24 @@
+{
+  "name": "挥手",
+  "author": "BlockCrown",
+  "description": "向路边的熟人挥两下手，等对方认出你。",
+  "uuid": "477fa301-869a-4c5f-9a70-a9d341330003",
+  "emote": {
+    "beginTick": 0,
+    "endTick": 48,
+    "stopTick": 54,
+    "degrees": true,
+    "moves": [
+      {"tick":0,"easing":"EASEINOUTSINE","head":{"pitch":0,"yaw":0,"roll":0},"torso":{"pitch":0,"yaw":0,"roll":0},"rightArm":{"pitch":0,"yaw":0,"roll":0},"leftArm":{"pitch":0,"yaw":0,"roll":0}},
+      {"tick":4,"easing":"EASEINOUTSINE","head":{"pitch":2,"yaw":5,"roll":-1},"torso":{"pitch":1,"yaw":-3,"roll":0},"rightArm":{"pitch":-47,"yaw":13,"roll":9},"leftArm":{"pitch":-2,"yaw":0,"roll":-4}},
+      {"tick":9,"easing":"EASEINOUTSINE","head":{"pitch":-6,"yaw":11,"roll":-4},"torso":{"pitch":-2,"yaw":-6,"roll":-3},"rightArm":{"pitch":-130,"yaw":20,"roll":-12},"leftArm":{"pitch":-3,"yaw":2,"roll":-5}},
+      {"tick":13,"easing":"EASEINOUTSINE","head":{"pitch":-4,"yaw":9,"roll":-5},"torso":{"pitch":-2,"yaw":-7,"roll":-4},"rightArm":{"pitch":-155,"yaw":12,"roll":-22},"leftArm":{"pitch":-5,"yaw":3,"roll":-5}},
+      {"tick":19,"easing":"EASEINOUTSINE","head":{"pitch":-3,"yaw":1,"roll":-5},"torso":{"pitch":0,"yaw":-7,"roll":-4},"rightArm":{"pitch":-157,"yaw":2,"roll":7},"leftArm":{"pitch":-5,"yaw":4,"roll":-4}},
+      {"tick":24,"easing":"EASEINOUTSINE","head":{"pitch":-2,"yaw":-2,"roll":-4},"torso":{"pitch":1,"yaw":-5,"roll":-4},"rightArm":{"pitch":-158,"yaw":11,"roll":-26},"leftArm":{"pitch":-5,"yaw":3,"roll":-6}},
+      {"tick":29,"easing":"EASEINOUTSINE","head":{"pitch":-1,"yaw":0,"roll":-3},"torso":{"pitch":0,"yaw":-5,"roll":-2},"rightArm":{"pitch":-156,"yaw":0,"roll":4},"leftArm":{"pitch":-5,"yaw":3,"roll":-5}},
+      {"tick":35,"easing":"EASEINOUTSINE","head":{"pitch":4,"yaw":4,"roll":-2},"torso":{"pitch":3,"yaw":-4,"roll":-2},"rightArm":{"pitch":-149,"yaw":16,"roll":-17},"leftArm":{"pitch":-3,"yaw":2,"roll":-4}},
+      {"tick":40,"easing":"EASEINOUTSINE","head":{"pitch":6,"yaw":3,"roll":0},"torso":{"pitch":3,"yaw":-2,"roll":0},"rightArm":{"pitch":-84,"yaw":22,"roll":-8},"leftArm":{"pitch":-5,"yaw":4,"roll":-5}},
+      {"tick":48,"easing":"EASEINOUTSINE","head":{"pitch":0,"yaw":0,"roll":0},"torso":{"pitch":0,"yaw":0,"roll":0},"rightArm":{"pitch":0,"yaw":0,"roll":0},"leftArm":{"pitch":0,"yaw":0,"roll":0}}
+    ]
+  }
+}

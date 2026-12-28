@@ -1,0 +1,8 @@
+.gradle/
+build/
+run/
+.localbuild/
+forge-mdk.zip
+*.log
+.idea/
+*.iml

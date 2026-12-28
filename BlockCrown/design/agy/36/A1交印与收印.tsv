@@ -1,0 +1,62 @@
+来源键	人物号	台词键	定稿
+sealroom	8	sealroom	长桌上摞着未拆完的请愿信，王印就搁在桌沿，底槽里还嵌着没刮净的干红蜡。
+seal1	8	seal1	最上面那封的数您已经圈了两回，纸背都快划破了。印先交给我吧，我带去把账面和原话对上，总比坐在厅里干猜强。
+seal2	8	seal2	寄再厚的回信，也不如有人下马站到他们门前。从前帮着募兵那会儿，那些庄子我多半走过。王印先交给我吧，我替您跑几处。
+seal3	8	seal3	这一摞里有好几封讨木料和铁件的，光在纸上写个‘准’太轻巧了，梁裂到哪一步、炉具还补不补得住，总得上手摸过。把印交给我吧，我去把实情看回来。
+secondseal1	8	secondseal1	先别急着定。那些信里藏着不少旧账，光凭一股子急劲儿理不清，您也可以考虑交给我。
+secondseal2	8	secondseal2	先别急，我也想替您跑这一趟。外头那些庄子的路我熟，要是交给我，能早点替您安下心。
+secondseal3	8	secondseal3	先别定下来，这差事我也想担。别光看嘴上怎么说，真到了下面要动手修补的地方，我去看着比谁都踏实。
+grant	8	grant	给你吧。这印沉得很，真走到人跟前了，别急着往下压，先听对方把话说完。
+acceptseal1	8	acceptseal1	行，我不乱盖。真有含糊的，我照原话抄在边上带回来，连同那些对不上的数一起交给您。
+acceptseal2	8	acceptseal2	嗯，比我想的还沉。放心吧，我到了地方先下马听他们吵完，不急着盖。
+acceptseal3	8	acceptseal3	好，我心里有数。先看清哪儿真塌了、哪儿只是凑热闹，没看准之前，我不会把它摁进蜡里。
+reseal1	8	reseal1	嗯。这印从前收回来过，我知道它不好管。我把每件经手的原委都记在册上，哪天您想收回，也能一看就明白。
+reseal2	8	reseal2	记住了。您从前收回过一次，我心里有数，这印不是拿在手里就归谁的。什么时候您要讨回去，随时唤我。
+reseal3	8	reseal3	嗯，沉得实在。您从前收回过，我晓得这东西容不得凑合。我先稳稳接着，要是有哪一天您想拿回去，随时跟我说。
+admit	8	admit	印先留在我这儿。接下来一年，你就坐到一旁听着，先把这些真话假话听熟了再说。
+beside	8	beside	一年就一年。真要坐边上听，散了厅您可别嫌我问得多。
+postpone	8	postpone	今天先不定。过一个月再谈，正好我也再掂量掂量，你也想想清楚。
+notyet	8	notyet	好，我不催您。什么时候想再谈，唤我一声就是——只是这桌上的信，可不会自己变少。
+recall	8	recall	这些日子辛苦你了。这枚印先交还给我吧，后面的事我亲自来看。
+back	8	back	给您。拿在手里这些日子，才明白您平时盯着这些信有多熬人。往后真忙不过来，随时再叫我。
+backcool	8	backcool	请收好。经手的事没出岔子，也没有别的要交代。若是无事，我先退下了。
+month1	8	month1	我刚走完{地}，把先前积下的信件和账目当面与当地管事对清了，大伙心里的疙瘩松开不少。
+month2	8	month2	我骑马去{地}转了几天，沿着村镇挨个露了面、听了大家说话，那边的人心比前阵子稳多了。
+month3	8	month3	我去{地}住了两日，进街市和作坊跟大伙坐着聊了许久，替您带了话，大家脸色舒展多了。
+sealend	8	sealend	你仍坐在王位上决断国事，{孩}则一直握着你的王印，稳稳替你打理日常、走动各方领地。
+kinTab	8	kinTab	婚恋
+honourTab	8	honourTab	荣誉
+policyTab	8	policyTab	政务
+kinHint	8	kinHint	结识心仪的人、结婚、收养或育儿，安排住处并查看家信。
+honourHint	8	honourHint	查看守信、体恤、勇武三项声名，以及你的事迹与外号。
+policyHint	8	policyHint	处理封地政令、停战和议与代掌王印等国家事务。
+sealPage	8	sealPage	代掌王印
+vacant	8	vacant	尚未交印
+king	8	king	王印尚在君主手中，日常政务暂未委任他人。
+keeper	8	keeper	{孩}正在代掌王印
+mandate	8	mandate	你仍是君主。掌印者每 28 天走访一处你的领地，跳过自治、被围和遭劫的地方，挑选忠诚最低且低于 50 点的一处，让它的忠诚提高 5 点。
+sealMenu	8	sealMenu	商议交印
+giveBtn	8	giveBtn	将王印交给{孩}
+admitBtn	8	admitBtn	让{孩}旁听一年
+postponeBtn	8	postponeBtn	和{孩}二十八天后再谈
+revokeBtn	8	revokeBtn	收回王印
+sitting	8	sitting	现任掌印者
+reviewDate	8	reviewDate	下次巡查
+waitFamily	8	waitFamily	今天已定下一件家中大事，明天再谈。
+houseTask	8	houseTask	营救亲友
+chapterTitle	8	chapterTitle	与{名}的居家往事
+homeBreak	8	homeBreak	遇战事、家人等你决断、缺粮或欠饷时自动停止。
+giveFirst	8	giveFirst	只有第一次交印会增加王权、减少离心，之后不再重复。
+giveLater	8	giveLater	由{孩}代掌日常政务，王权与离心均不变。
+recallHint	8	recallHint	收回王印使王权减少 {值} 点，日后再交亦不恢复。
+attendHint	8	attendHint	旁听一年，112 天后可再议交印。
+postponeHint	8	postponeHint	暂缓交印，28 天后可再议。
+atHome	8	atHome	可在王庭当面商议
+atCourt	8	atCourt	请先前往{地}的王庭当面商议
+remoteRecall	8	remoteRecall	王命已传至王庭，自{孩}手中收回王印。
+noSealTarget	8	noSealTarget	眼下尚无需要巡查安抚的领地。
+sealTarget	8	sealTarget	按当前情形，下次将前往{地}巡查。
+sealLoyalty	8	sealLoyalty	{地}的忠诚由 {前} 点升至 {后} 点。
+atWorkLabel	8	atWorkLabel	{孩}任职
+appointmentDate	8	appointmentDate	第 {日} 日起可与{孩}商议掌印。
+archiveLabel	8	archiveLabel	家书与往事

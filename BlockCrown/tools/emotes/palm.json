@@ -1,0 +1,23 @@
+{
+  "name": "扶额",
+  "author": "BlockCrown",
+  "description": "手抵额头停顿一下，摇头轻叹。",
+  "uuid": "477fa301-869a-4c5f-9a70-a9d341330007",
+  "emote": {
+    "beginTick": 0,
+    "endTick": 52,
+    "stopTick": 58,
+    "degrees": true,
+    "moves": [
+      {"tick":0,"easing":"EASEINOUTSINE","head":{"pitch":0,"yaw":0,"roll":0},"torso":{"pitch":0,"yaw":0,"roll":0},"rightArm":{"pitch":0,"yaw":0,"roll":0},"leftArm":{"pitch":0,"yaw":0,"roll":0}},
+      {"tick":5,"easing":"EASEINOUTSINE","head":{"pitch":6,"yaw":2,"roll":0},"torso":{"pitch":3,"yaw":3,"roll":0},"rightArm":{"pitch":-54,"yaw":-9,"roll":4},"leftArm":{"pitch":-3,"yaw":0,"roll":-4}},
+      {"tick":11,"easing":"EASEINOUTSINE","head":{"pitch":14,"yaw":6,"roll":5},"torso":{"pitch":6,"yaw":4,"roll":2},"rightArm":{"pitch":-121,"yaw":-22,"roll":0},"leftArm":{"pitch":-4,"yaw":2,"roll":-5}},
+      {"tick":16,"easing":"EASEINOUTSINE","head":{"pitch":23,"yaw":6,"roll":8},"torso":{"pitch":10,"yaw":3,"roll":3},"rightArm":{"pitch":-134,"yaw":-24,"roll":-1},"leftArm":{"pitch":-4,"yaw":2,"roll":-7}},
+      {"tick":23,"easing":"EASEINOUTSINE","head":{"pitch":24,"yaw":-6,"roll":8},"torso":{"pitch":11,"yaw":3,"roll":3},"rightArm":{"pitch":-134,"yaw":-21,"roll":2},"leftArm":{"pitch":-4,"yaw":3,"roll":-7}},
+      {"tick":29,"easing":"EASEINOUTSINE","head":{"pitch":22,"yaw":7,"roll":6},"torso":{"pitch":9,"yaw":3,"roll":2},"rightArm":{"pitch":-131,"yaw":-23,"roll":1},"leftArm":{"pitch":-3,"yaw":3,"roll":-6}},
+      {"tick":35,"easing":"EASEINOUTSINE","head":{"pitch":20,"yaw":1,"roll":6},"torso":{"pitch":9,"yaw":2,"roll":3},"rightArm":{"pitch":-127,"yaw":-21,"roll":0},"leftArm":{"pitch":-4,"yaw":3,"roll":-5}},
+      {"tick":43,"easing":"EASEINOUTSINE","head":{"pitch":11,"yaw":-2,"roll":1},"torso":{"pitch":5,"yaw":1,"roll":0},"rightArm":{"pitch":-59,"yaw":-11,"roll":8},"leftArm":{"pitch":-5,"yaw":3,"roll":-4}},
+      {"tick":52,"easing":"EASEINOUTSINE","head":{"pitch":0,"yaw":0,"roll":0},"torso":{"pitch":0,"yaw":0,"roll":0},"rightArm":{"pitch":0,"yaw":0,"roll":0},"leftArm":{"pitch":0,"yaw":0,"roll":0}}
+    ]
+  }
+}

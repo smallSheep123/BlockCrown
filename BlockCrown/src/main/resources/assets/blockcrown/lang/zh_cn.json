@@ -1,0 +1,15 @@
+{
+  "key.categories.blockcrown": "方块与王冠",
+  "key.blockcrown.map": "战役地图 / 战场撤退",
+  "key.blockcrown.order": "军令（切换阵型）",
+  "entity.blockcrown.soldier": "士兵",
+  "entity.blockcrown.ship": "船只",
+  "key.blockcrown.group": "选择兵种（全军／步卒／射手／骑兵）",
+  "key.blockcrown.charge": "军令：突击",
+  "key.blockcrown.wall": "军令：盾墙",
+  "key.blockcrown.signal": "指敌集射 / 指地集结",
+  "key.blockcrown.bash": "架枪 / 破门 / 守城投石",
+  "entity.blockcrown.ram": "攻城撞车",
+  "block.blockcrown.barley": "大麦田",
+  "block.blockcrown.flax": "亚麻田"
+}

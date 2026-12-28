@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "blockcrown:block/flax0",
+        "y": 0
+      },
+      {
+        "model": "blockcrown:block/flax0",
+        "y": 90
+      },
+      {
+        "model": "blockcrown:block/flax1",
+        "y": 0
+      },
+      {
+        "model": "blockcrown:block/flax1",
+        "y": 90
+      }
+    ]
+  }
+}

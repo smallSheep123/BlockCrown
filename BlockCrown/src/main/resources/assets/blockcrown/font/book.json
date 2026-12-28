@@ -1,0 +1,7 @@
+{
+ "providers":[
+   {"type":"space","advances":{" ":3.4}},
+   {"type":"ttf","file":"blockcrown:marches.ttf","shift":[0.0,0.2],"size":13.6,"oversample":2.0},
+   {"type":"reference","id":"minecraft:default"}
+ ]
+}

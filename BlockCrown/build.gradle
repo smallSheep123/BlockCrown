@@ -1,0 +1,64 @@
+plugins {
+    id 'net.minecraftforge.gradle' version '[6.0.24,6.2)'
+}
+version = mod_version
+group = 'cn.blockcrown'
+base { archivesName = mod_id }
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+minecraft {
+    mappings channel: 'official', version: minecraft_version
+    runs {
+        configureEach {
+            workingDirectory project.file('run')
+            property 'forge.logging.console.level', 'info'
+            mods { blockcrown { source sourceSets.main } }
+        }
+        client {
+            if (project.hasProperty('smokeWorld')) {
+                workingDirectory project.file('.localbuild/playtest')
+                args '--width', '1440', '--height', '900'
+                if(project.hasProperty('surveyReel')) property 'blockcrown.reel','true'
+                if(project.hasProperty('kinCore')) property 'blockcrown.kin.core','true'
+            if(project.hasProperty('surveyTest')) property 'blockcrown.survey',project.property('surveyTest').toString()
+            }
+        }
+        server { args '--nogui' }
+    }
+}
+// Older illustration sheets and the former flat field stay in the archived 0.1 project.
+sourceSets.main.resources {
+    exclude 'assets/blockcrown/textures/gui/chronicle.png*','assets/blockcrown/textures/gui/desk.png*','assets/blockcrown/textures/gui/ledger.png*'
+    exclude 'assets/blockcrown/textures/entity/steel.png'
+    exclude 'assets/blockcrown/textures/entity/company.png','assets/blockcrown/textures/entity/raider.png','assets/blockcrown/textures/entity/merchant.png','assets/blockcrown/textures/entity/courier.png'
+    exclude 'data/blockcrown/dimension/field.json','data/blockcrown/dimension_type/field.json'
+}
+sourceSets.main.java.exclude '**/FieldScenery.java','**/Hinterland.java'
+dependencies {
+    minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
+}
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+jar {
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+    exclude '**/Smoke*.class'
+    exclude '**/Survey*.class','**/CheckManuscript*.class'
+    finalizedBy 'reobfJar'
+}
+
+// Optional, local integration driver only. Never include it in release artifacts.
+if (project.hasProperty('smokeWorld')) {
+    if (gradle.startParameter.taskNames != ['runClient']) throw new GradleException("Use smokeWorld only with runClient")
+    sourceSets.main.java.srcDir('tools/smoke')
+    tasks.named('compileJava'){ source project.file('tools/CheckManuscript.java') }
+    if (project.hasProperty('existingAssets')) {
+        def assets = project.file(project.property('existingAssets')).absolutePath
+        tasks.withType(JavaExec).configureEach {
+            if (name == 'runClient') doFirst { task ->
+                def cfg = task.getRunConfig().get()
+                def withAssets = cfg.getArgs()
+                def i = withAssets.indexOf('--assetsDir')
+                if (i >= 0) withAssets.set(i+1, assets)
+            }
+        }
+    }
+}

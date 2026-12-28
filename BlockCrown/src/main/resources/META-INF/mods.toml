@@ -1,0 +1,23 @@
+modLoader="javafml"
+loaderVersion="[47,48)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="blockcrown"
+version="0.3.6"
+displayName="方块与王冠 / Block & Crown"
+description='''从青禾村出发，历经八国战乱，结识旅伴，投军封侯或自立为王。单人世界按 M 打开战役地图，左键亲临，右键行军。地图内按 B 征兵、晋升和查看装备，按 J 投军，按 U 查看战线、婚恋、荣誉、政务与家宅（代掌王印在政务中，军旅另列，买房养孩子均可自选），按 P 访友与交涉，市场中可进入海务。'''
+
+[[dependencies.blockcrown]]
+modId="forge"
+mandatory=true
+versionRange="[47.3,48)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.blockcrown]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1]"
+ordering="NONE"
+side="BOTH"

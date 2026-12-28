@@ -1,0 +1,26 @@
+{
+  "name": "掩面",
+  "author": "BlockCrown",
+  "description": "垂头拭泪，双肩随呼吸轻轻起伏。",
+  "uuid": "477fa301-869a-4c5f-9a70-a9d341330008",
+  "emote": {
+    "beginTick": 0,
+    "endTick": 65,
+    "stopTick": 71,
+    "degrees": true,
+    "moves": [
+      {"tick":0,"easing":"EASEINOUTSINE","head":{"pitch":0,"yaw":0,"roll":0},"torso":{"pitch":0,"yaw":0,"roll":0},"rightArm":{"pitch":0,"yaw":0,"roll":0},"leftArm":{"pitch":0,"yaw":0,"roll":0}},
+      {"tick":5,"easing":"EASEINOUTSINE","head":{"pitch":8,"yaw":2,"roll":2},"torso":{"pitch":3,"yaw":2,"roll":1},"rightArm":{"pitch":-36,"yaw":-8,"roll":6},"leftArm":{"pitch":-5,"yaw":1,"roll":-3}},
+      {"tick":11,"easing":"EASEINOUTSINE","head":{"pitch":14,"yaw":5,"roll":6},"torso":{"pitch":7,"yaw":3,"roll":2},"rightArm":{"pitch":-105,"yaw":-22,"roll":1},"leftArm":{"pitch":-22,"yaw":8,"roll":-5}},
+      {"tick":17,"easing":"EASEINOUTSINE","head":{"pitch":20,"yaw":6,"roll":5},"torso":{"pitch":9,"yaw":5,"roll":3},"rightArm":{"pitch":-117,"yaw":-23,"roll":-3},"leftArm":{"pitch":-48,"yaw":21,"roll":-7}},
+      {"tick":22,"easing":"EASEINOUTSINE","head":{"pitch":24,"yaw":6,"roll":6},"torso":{"pitch":12,"yaw":6,"roll":3},"rightArm":{"pitch":-118,"yaw":-12,"roll":-4},"leftArm":{"pitch":-58,"yaw":32,"roll":0}},
+      {"tick":28,"easing":"EASEINOUTSINE","head":{"pitch":24,"yaw":5,"roll":5},"torso":{"pitch":10,"yaw":4,"roll":4},"rightArm":{"pitch":-108,"yaw":-10,"roll":-6},"leftArm":{"pitch":-65,"yaw":32,"roll":0}},
+      {"tick":33,"easing":"EASEINOUTSINE","head":{"pitch":26,"yaw":2,"roll":3},"torso":{"pitch":14,"yaw":2,"roll":3},"rightArm":{"pitch":-119,"yaw":-22,"roll":-3},"leftArm":{"pitch":-62,"yaw":34,"roll":0}},
+      {"tick":38,"easing":"EASEINOUTSINE","head":{"pitch":26,"yaw":4,"roll":5},"torso":{"pitch":11,"yaw":4,"roll":4},"rightArm":{"pitch":-120,"yaw":-21,"roll":-2},"leftArm":{"pitch":-64,"yaw":32,"roll":0}},
+      {"tick":44,"easing":"EASEINOUTSINE","head":{"pitch":28,"yaw":4,"roll":6},"torso":{"pitch":15,"yaw":4,"roll":3},"rightArm":{"pitch":-118,"yaw":-13,"roll":-5},"leftArm":{"pitch":-62,"yaw":35,"roll":0}},
+      {"tick":52,"easing":"EASEINOUTSINE","head":{"pitch":21,"yaw":3,"roll":4},"torso":{"pitch":10,"yaw":3,"roll":3},"rightArm":{"pitch":-78,"yaw":-11,"roll":0},"leftArm":{"pitch":-41,"yaw":23,"roll":-4}},
+      {"tick":57,"easing":"EASEINOUTSINE","head":{"pitch":11,"yaw":2,"roll":2},"torso":{"pitch":5,"yaw":2,"roll":2},"rightArm":{"pitch":-32,"yaw":-5,"roll":4},"leftArm":{"pitch":-16,"yaw":5,"roll":-5}},
+      {"tick":65,"easing":"EASEINOUTSINE","head":{"pitch":0,"yaw":0,"roll":0},"torso":{"pitch":0,"yaw":0,"roll":0},"rightArm":{"pitch":0,"yaw":0,"roll":0},"leftArm":{"pitch":0,"yaw":0,"roll":0}}
+    ]
+  }
+}

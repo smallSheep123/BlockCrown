@@ -1,0 +1,22 @@
+编号	来源	字段	定稿
+360001	tools/emotes/salute.json	name	抚胸礼
+360002	tools/emotes/salute.json	description	右臂横胸，低头致意。
+360003	tools/emotes/rally.json	name	集结号令
+360004	tools/emotes/rally.json	description	举臂招呼同伴，向前示意。
+360005	tools/emotes/waving.json	name	挥手
+360006	tools/emotes/waving.json	description	向路边的熟人挥两下手，等对方认出你。
+360007	tools/emotes/clap.json	name	击掌喝彩
+360008	tools/emotes/clap.json	description	按铁锤的节拍拍三下手，最后一下稍慢。
+360009	tools/emotes/point.json	name	指路
+360010	tools/emotes/point.json	description	先看向路口，再用整条手臂指出方向。
+360011	tools/emotes/here.json	name	招呼过来
+360012	tools/emotes/here.json	description	左手向外招呼两次，往身旁让出位置。
+360013	tools/emotes/palm.json	name	扶额
+360014	tools/emotes/palm.json	description	手抵额头停顿一下，摇头轻叹。
+360015	tools/emotes/crying.json	name	掩面
+360016	tools/emotes/crying.json	description	垂头拭泪，双肩随呼吸轻轻起伏。
+360017	tools/profiles.py	wheel_pack	方块与王冠：胡桃木与黄铜（Emotecraft 明暗轮盘）
+360018	tools/atelier.py	metadata	方块与王冠：暮铁与亚麻\n
+360019	tools/atelier.py	metadata	石城、驿路与军装 32× 1.1
+360020	src/main/resources/assets/blockcrown/lang/zh_cn.json	entity.blockcrown.ship	船只
+360021	src/main/resources/assets/blockcrown/lang/en_us.json	entity.blockcrown.ship	Ship

@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "blockcrown:block/barley0",
+        "y": 0
+      },
+      {
+        "model": "blockcrown:block/barley0",
+        "y": 90
+      },
+      {
+        "model": "blockcrown:block/barley1",
+        "y": 0
+      },
+      {
+        "model": "blockcrown:block/barley1",
+        "y": 90
+      }
+    ]
+  }
+}

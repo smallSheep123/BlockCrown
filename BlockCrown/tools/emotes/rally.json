@@ -1,0 +1,25 @@
+{
+  "name": "集结号令",
+  "author": "BlockCrown",
+  "description": "举臂招呼同伴，向前示意。",
+  "uuid": "477fa301-869a-4c5f-9a70-a9d341330002",
+  "emote": {
+    "beginTick": 0,
+    "endTick": 52,
+    "stopTick": 58,
+    "degrees": true,
+    "moves": [
+      {"tick":0,"easing":"EASEINOUTSINE","head":{"pitch":0,"yaw":0},"torso":{"pitch":0,"yaw":0},"rightArm":{"pitch":0,"yaw":0,"roll":0},"leftArm":{"pitch":0,"roll":0}},
+      {"tick":4,"easing":"EASEINOUTSINE","head":{"pitch":4,"yaw":9},"torso":{"pitch":3,"yaw":-8},"rightArm":{"pitch":-37,"yaw":10,"roll":29},"leftArm":{"pitch":-2,"roll":-4}},
+      {"tick":9,"easing":"EASEINOUTSINE","head":{"pitch":-11,"yaw":14},"torso":{"pitch":-4,"yaw":7},"rightArm":{"pitch":-131,"yaw":14,"roll":-8},"leftArm":{"pitch":3,"roll":-4}},
+      {"tick":12,"easing":"EASEINOUTSINE","head":{"pitch":-13,"yaw":9},"torso":{"pitch":-6,"yaw":9},"rightArm":{"pitch":-155,"yaw":10,"roll":-12},"leftArm":{"pitch":5,"roll":-4}},
+      {"tick":16,"easing":"EASEINOUTSINE","head":{"pitch":-8,"yaw":1},"torso":{"pitch":-3,"yaw":8},"rightArm":{"pitch":-153,"yaw":8,"roll":-13},"leftArm":{"pitch":2,"roll":-4}},
+      {"tick":21,"easing":"EASEINOUTSINE","head":{"pitch":2,"yaw":-13},"torso":{"pitch":6,"yaw":-12},"rightArm":{"pitch":-90,"yaw":2,"roll":5},"leftArm":{"pitch":-5,"roll":-4}},
+      {"tick":28,"easing":"EASEINOUTSINE","head":{"pitch":1,"yaw":-12},"torso":{"pitch":4,"yaw":-12},"rightArm":{"pitch":-89,"yaw":3,"roll":5},"leftArm":{"pitch":-3,"roll":-4}},
+      {"tick":34,"easing":"EASEINOUTSINE","head":{"pitch":-5,"yaw":-1},"torso":{"pitch":1,"yaw":-5},"rightArm":{"pitch":-118,"yaw":7,"roll":1},"leftArm":{"pitch":-1,"roll":-4}},
+      {"tick":41,"easing":"EASEINOUTSINE","head":{"pitch":-3,"yaw":4},"torso":{"pitch":2,"yaw":0},"rightArm":{"pitch":-93,"yaw":3,"roll":9},"leftArm":{"pitch":-2,"roll":-4}},
+      {"tick":47,"easing":"EASEINOUTSINE","head":{"pitch":1,"yaw":2},"torso":{"pitch":1,"yaw":0},"rightArm":{"pitch":-38,"yaw":0,"roll":7},"leftArm":{"pitch":-1,"roll":-4}},
+      {"tick":52,"easing":"EASEINOUTSINE","head":{"pitch":0,"yaw":0},"torso":{"pitch":0,"yaw":0},"rightArm":{"pitch":0,"yaw":0,"roll":0},"leftArm":{"pitch":0,"roll":-4}}
+    ]
+  }
+}

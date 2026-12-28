@@ -1,0 +1,11 @@
+# Preserve the exact release inputs on every platform.
+* -text
+*.java diff=java
+*.py diff=python
+*.md diff
+*.tsv diff
+*.png binary
+*.ttf binary
+*.otf binary
+*.woff2 binary
+*.jar binary

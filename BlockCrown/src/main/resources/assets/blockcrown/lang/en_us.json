@@ -1,0 +1,15 @@
+{
+  "key.categories.blockcrown": "Block & Crown",
+  "key.blockcrown.map": "Campaign map / field retreat",
+  "key.blockcrown.order": "Cycle battle orders",
+  "entity.blockcrown.soldier": "Soldier",
+  "entity.blockcrown.ship": "Ship",
+  "key.blockcrown.group": "Select division",
+  "key.blockcrown.charge": "Order a charge",
+  "key.blockcrown.wall": "Form shield wall",
+  "key.blockcrown.signal": "Focus fire / rally at target",
+  "key.blockcrown.bash": "Brace lance / strike gate / drop stones",
+  "entity.blockcrown.ram": "Covered battering ram",
+  "block.blockcrown.barley": "Barley",
+  "block.blockcrown.flax": "Flax"
+}

@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>人物志 · 方块与王冠 {{VERSION}}</title>
+<style>
+:root {
+  --ink:#322a22; --umber:#65513c; --red:#862f20; --gold:#d9b575; --linen:#f7ebcc;
+  --line:#a38a60; --muted:#c1b598; --paper:#eadab7;
+  --serif:"Songti SC","STSong","Noto Serif CJK SC","SimSun",serif;
+  --sans:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+}
+* {box-sizing:border-box}
+body {
+  margin:0; color:var(--linen); font:15px/1.5 var(--sans);
+  background-color:#1b1c1a;
+  background-image:repeating-linear-gradient(90deg,#fff1 0,transparent 1px,transparent 7px),
+    linear-gradient(#21231ff0,#191a18f0);
+  background-blend-mode:soft-light,normal;
+}
+button {
+  border:0; color:inherit; background:none; padding:0; font:inherit; border-radius:0;
+  cursor:pointer; touch-action:manipulation; -webkit-tap-highlight-color:transparent;
+}
+button:focus-visible {outline:2px solid var(--gold); outline-offset:2px}
+button:active {opacity:.82}
+h1,h2,h3,p,blockquote,dl,dd {margin:0}
+h1,h2,h3 {font-family:var(--serif); line-height:1.25}
+canvas {display:block; image-rendering:crisp-edges; image-rendering:pixelated}
+main {max-width:1196px; margin:auto; padding:0 26px}
+header,footer,.brand,.keys,.tabs,.pager,.playback,.toggle {
+  display:flex; align-items:center;
+}
+header,footer {justify-content:space-between; gap:16px}
+header {padding:26px 0 21px}
+.brand {gap:15px}
+.sigil {width:35px; height:44px; color:var(--gold); flex:none}
+.brand strong {font:600 18px var(--serif); letter-spacing:.12em}
+h1 {font-size:32px; letter-spacing:.12em; padding-left:18px; border-left:1px solid #9a8055}
+.version {font:13px ui-monospace,monospace; color:var(--muted); letter-spacing:.06em}
+.keys {gap:10px; color:#e4d7b7; font-size:14px}
+kbd {
+  display:inline-block; min-width:26px; line-height:23px; text-align:center; vertical-align:middle;
+  border:1px solid #847358; box-shadow:0 2px #4a4236; color:var(--gold); font:600 14px/23px monospace;
+}
+.keys i {font-style:normal; color:var(--gold)}
+.folio {
+  display:grid; grid-template-areas:"portrait directory" "poses poses";
+  grid-template-columns:minmax(346px,36%) minmax(0,1fr);
+  border:1px solid var(--line); box-shadow:0 9px 26px #0003;
+}
+.portrait {
+  grid-area:portrait; display:grid; min-width:0; align-content:center; justify-items:center;
+  grid-template-columns:40px 1fr 40px; grid-template-areas:"prev face next" "who who who" "detail detail detail";
+  padding:30px 22px 23px; row-gap:15px;
+  background:radial-gradient(ellipse at 50% 29%,#435045,#25352f 58%,#1e2c28);
+}
+.frame {
+  grid-area:face; position:relative; place-self:center; padding:6px; background:#202722;
+  outline:1px solid #c8a367; outline-offset:2px; border:1px solid #83683e;
+}
+.frame::before {
+  content:""; position:absolute; inset:-5px; pointer-events:none;
+  background:linear-gradient(var(--gold) 0 0) top left,linear-gradient(var(--gold) 0 0) top right,
+             linear-gradient(var(--gold) 0 0) bottom right,linear-gradient(var(--gold) 0 0) bottom left;
+  background-size:5px 5px; background-repeat:no-repeat;
+}
+#face {width:224px; height:224px}
+.prev {grid-area:prev}
+.next {grid-area:next}
+.pager {align-self:center; justify-content:center; width:40px; height:46px; color:var(--gold)}
+.pager:hover {color:#fff7d7}
+.pager svg {width:12px; height:22px; fill:currentColor}
+.next svg {transform:scaleX(-1)}
+.who {grid-area:who; text-align:center; padding-top:4px}
+h2 {font-size:28px; letter-spacing:.08em; color:#fff3d6}
+#role {font-size:13px; color:var(--gold); margin-top:5px; letter-spacing:.04em; text-wrap:balance}
+#detail {grid-area:detail; width:100%; max-width:335px; align-self:start; min-height:76px}
+dl {display:grid; grid-template-columns:repeat(3,1fr); gap:6px 9px; font-size:14px; justify-items:center}
+dl div {display:flex; gap:7px; align-items:baseline}
+dt {font-size:12px; color:var(--muted)}
+blockquote {font:16px/1.7 var(--serif); color:#efe3c4; text-wrap:pretty}
+.directory {
+  grid-area:directory; min-width:0; display:flex; flex-direction:column; padding:0 27px 23px;
+  color:var(--ink); background-color:var(--paper);
+  background-image:repeating-linear-gradient(0deg,#7a502109 0 1px,transparent 1px 4px),
+    repeating-linear-gradient(90deg,#fff7dd20 0 1px,transparent 1px 3px),
+    radial-gradient(ellipse at 52% 43%,#f1e5c9,#e5d4b2 79%,#cfb78d);
+}
+.directory button:focus-visible {outline-color:#623124}
+.tabs {height:64px; gap:clamp(14px,1.9vw,29px); border-bottom:1px solid #9a7c50; margin-bottom:18px}
+.tabs button {height:100%; position:relative; font:700 18px var(--serif); color:var(--umber)}
+.tabs small {font:13px ui-monospace,monospace; color:inherit; margin-left:8px}
+.tabs button[aria-pressed=true] {color:var(--red)}
+.tabs button[aria-pressed=true]::before {
+  content:""; position:absolute; left:0; right:0; bottom:-2px; height:3px; background:var(--red);
+}
+.tabs button[aria-pressed=true]::after {
+  content:""; position:absolute; left:calc(50% - 4px); bottom:-5px; width:9px; height:9px;
+  background:var(--red); transform:rotate(45deg);
+}
+#people {display:grid; flex:1; gap:10px 5px; grid-template-columns:repeat(8,minmax(0,1fr))}
+.entry {
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  padding:6px 0 2px; gap:7px; color:var(--ink); font-size:13px; line-height:1.35;
+}
+.entry canvas,.mood canvas {
+  width:48px; height:48px; outline:1px solid #77523280; outline-offset:1px; flex:none;
+}
+.entry[aria-pressed=true] {color:var(--red); font-weight:bold}
+.entry[aria-pressed=true] canvas {outline:2px solid var(--red); outline-offset:3px}
+.entry small {display:block; color:var(--umber); margin-top:5px; font-size:12px; font-weight:400}
+#people[data-group="1"] {grid-template-columns:repeat(4,minmax(0,1fr))}
+#people:is([data-group="2"],[data-group="3"]) {grid-template-columns:repeat(2,minmax(0,1fr))}
+#people:not([data-group="0"]) .entry {text-align:left; flex-direction:row; gap:13px; justify-content:flex-start; padding-left:7px}
+#people:is([data-group="2"],[data-group="3"]) .entry {font-size:17px; gap:20px}
+#people:is([data-group="2"],[data-group="3"]) canvas {width:64px; height:64px}
+#people:is([data-group="2"],[data-group="3"]) small {font-size:13px}
+.poses {
+  grid-area:poses; display:grid; align-items:center; grid-template-columns:108px 1fr;
+  padding:16px 20px 14px; gap:13px; border-top:1px solid var(--line); background:#252722;
+}
+.playback {flex-direction:column; justify-content:center; border-right:1px solid #7d6e51; gap:5px; padding-right:16px}
+.playback small {font-size:12px; color:var(--muted)}
+h3 {font-size:20px; letter-spacing:.14em}
+.toggle {height:33px; padding:0 9px; justify-content:center; gap:9px; color:var(--gold); font-size:14px}
+.toggle::before {content:""; width:0; height:0; border:6px solid transparent; border-left:10px solid; border-right:0}
+.toggle[aria-pressed=true]::before {width:4px; height:12px; border:0; border-inline:3px solid}
+#moods {display:grid; grid-template-columns:repeat(14,minmax(0,1fr)); gap:4px}
+.mood {display:grid; justify-items:center; gap:7px; padding:5px 0 0; font-size:13px; color:var(--muted)}
+.mood canvas {outline-color:#0005}
+.mood[aria-pressed=true] {color:var(--gold)}
+.mood[aria-pressed=true] canvas {outline:2px solid var(--gold); outline-offset:3px}
+@media (hover:hover) {
+  .tabs button:hover,.entry:hover {color:var(--red)}
+  .entry:hover canvas {outline-color:var(--red)}
+  .mood:hover,.toggle:hover {color:#fff6db}
+  .mood:hover canvas {outline-color:var(--gold)}
+}
+footer {padding:19px 0 26px; color:var(--muted); font-size:13px}
+footer kbd {margin-right:6px}
+@media (max-width:1080px) {
+  main {padding-inline:18px}
+  #face {width:192px;height:192px}
+  .portrait {padding:26px 17px 18px}
+  .directory {padding-inline:18px}
+  .entry {font-size:12px}
+  #people:not([data-group="0"]) .entry {gap:9px}
+  #people[data-group="1"] canvas {width:32px; height:32px}
+  .poses {grid-template-columns:94px 1fr; padding-inline:14px}
+}
+@media (max-width:900px) {
+  .folio {grid-template-columns:1fr; grid-template-areas:"portrait" "poses" "directory"}
+  .portrait {
+    grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);
+    grid-template-areas:"face who who" "face detail detail" "face prev next";
+    padding:23px 7%; column-gap:24px; row-gap:8px;
+  }
+  .prev {justify-self:end}
+  .next {justify-self:start}
+  .portrait .pager {height:40px}
+  #detail {min-height:70px}
+  .brand {gap:12px}
+  .brand strong {font-size:15px}
+  h1 {font-size:28px; padding-left:14px}
+  header {padding:18px 0}
+  .keys {gap:7px; font-size:13px}
+  .poses {border-bottom:1px solid var(--line); grid-template-columns:72px 1fr; padding:10px 12px}
+  .playback {padding-right:8px}
+  .playback small {display:none}
+  h3 {font-size:17px}
+  .toggle {padding:0 4px; gap:6px; font-size:13px}
+  .mood canvas {width:32px; height:32px}
+  footer {flex-wrap:wrap; gap:12px}
+}
+@media (max-width:680px) {
+  main {padding-inline:10px}
+  header {padding:14px 3px; flex-wrap:wrap; gap:11px}
+  .brand {width:100%; gap:11px}
+  .version {margin-left:auto}
+  .sigil {width:27px; height:34px}
+  .keys {font-size:12px; gap:9px}
+  .portrait {grid-template-areas:"face who who" "face prev next" "detail detail detail"; padding:22px 18px 16px; column-gap:14px; row-gap:4px}
+  .who {align-self:end}
+  #detail {margin-top:12px; min-height:0; max-width:378px}
+  dl {font-size:13px; row-gap:4px}
+  blockquote {font-size:14px}
+  #face {width:144px; height:144px}
+  .frame {margin-left:4px}
+  h2 {font-size:24px}
+  #role {font-size:12px; letter-spacing:0; line-height:1.6}
+  .poses {grid-template-columns:1fr; padding:4px 11px 10px; gap:4px}
+  .playback {flex-direction:row; justify-content:space-between; padding:0 4px; border:0}
+  .playback h3 {font-size:16px}
+  .playback small {display:block; margin-right:auto; padding-left:6px}
+  #moods {grid-template-columns:repeat(7,minmax(0,1fr)); gap:6px 0}
+  .mood {font-size:12px; gap:5px}
+  .directory {padding:0 11px 16px}
+  .tabs {justify-content:space-around; gap:6px; height:51px; margin-bottom:12px}
+  .tabs button {font-size:16px}
+  .tabs small {font-size:12px; margin-left:5px}
+  #people {grid-template-columns:repeat(4,minmax(0,1fr))}
+  #people[data-group="1"] {grid-template-columns:repeat(2,minmax(0,1fr))}
+  #people:is([data-group="2"],[data-group="3"]) .entry {font-size:14px}
+  #people:is([data-group="2"],[data-group="3"]) small {font-size:12px}
+  #people:is([data-group="2"],[data-group="3"]) canvas {width:48px; height:48px}
+  #people:not([data-group="0"]) .entry {min-height:66px; gap:12px}
+  footer {padding:14px 3px 20px; gap:10px; font-size:12px}
+}
+@media (max-width:420px) {
+  #face {width:112px; height:112px}
+  .portrait {padding-inline:12px; padding-top:18px}
+  h2 {font-size:22px}
+  dl {column-gap:4px}
+  dl div {gap:4px}
+  #people:is([data-group="2"],[data-group="3"]) canvas {width:32px; height:32px}
+  #people:not([data-group="0"]) .entry {gap:9px}
+  .tabs button {font-size:15px}
+}
+@media (max-width:355px) {
+  #face {width:96px; height:96px}
+  .brand strong {font-size:14px}
+  h1 {font-size:25px}
+  dl,dt {font-size:11px}
+  .entry canvas {width:32px; height:32px}
+  .mood {font-size:11px}
+  .mood[aria-pressed=true] canvas {outline-offset:1px}
+}
+#people[data-fit] {grid-template-columns:repeat(4,minmax(0,1fr));gap:7px 4px}
+#people[data-fit] .entry {flex-direction:row;gap:12px;font-size:16px}
+#people[data-fit] canvas {width:64px;height:64px}
+#fit {margin-left:auto;color:#7d3426}
+#fit[aria-pressed=false] span {border:1px solid #976039;padding:5px 9px}
+#fit-note:not([hidden]) {display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:13px;color:#674e32;border-bottom:1px solid #b79867;padding-bottom:9px;margin-bottom:5px}
+#fit-note b {color:var(--red)}
+#fit-note button {margin-left:auto;color:#773025;border-bottom:1px solid #9a6544;padding:3px}
+#fit-note button:disabled {cursor:default;color:#6b5947;border-color:transparent}
+#detail [data-modified] dd {color:#ffe49a;border-bottom:1px solid var(--gold)}
+@media (max-width:1080px) {
+  .tabs {gap:18px}
+  #people[data-fit] canvas {width:48px;height:48px}
+  #people[data-fit] .entry {gap:8px;font-size:15px}
+}
+@media (max-width:680px) {
+  #fit {margin-left:0}
+  #fit[aria-pressed=false] span {padding:4px 5px}
+  .tabs {gap:5px}
+  #fit-note:not([hidden]) {gap:7px}
+  #people[data-fit] .entry {flex-direction:column;font-size:14px}
+}
+@media (max-width:490px) {
+  #fit-note:not([hidden]) {display:grid;grid-template-columns:1fr auto;gap:2px 6px}
+  #fit-note span {grid-column:1/-1}
+  #fit-note button {grid-area:1/2}
+}
+@media (max-width:510px) {.tabs small {display:none}}
+@media (max-width:340px) {#people[data-fit] canvas {width:40px;height:40px}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand">
+      <svg class="sigil" aria-hidden="true" viewBox="0 0 32 40" shape-rendering="crispEdges">
+        <path fill="#9c4835" d="M1 1h30v38l-15-7L1 39Z"/>
+        <path fill="currentColor" d="M0 0h32v2H0zM3 4h1v30H3zm25 0h1v30h-1zM14 7h4v4h-4zM6 11h3v3H6zm17 0h3v3h-3zM7 15h3v2h3v-3h2v-2h2v2h2v3h3v-2h3v4h-2v4H9v-4H7zM9 24h14v2H9z"/>
+      </svg>
+      <strong>方块与王冠</strong><h1>人物志</h1><span class="version">{{VERSION}}</span>
+    </div>
+    <p class="keys"><kbd>M</kbd> 舆图 <i>→</i> <kbd>I</kbd> 行装 <i>→</i> 角色捏脸</p>
+  </header>
+  <div class="folio">
+    <section class="portrait" aria-label="人物近照" id="portrait">
+      <button type="button" id="prev" class="pager prev" aria-label="上一位" title="上一位">
+        <svg aria-hidden="true" viewBox="0 0 12 22"><path d="M9 0h3v5H9v4H6v4h3v4h3v5H9v-3H6v-3H3v-3H0V9h3V6h3V3h3z"/></svg>
+      </button>
+      <div class="frame"><canvas id="face" width="16" height="16" role="img"></canvas></div>
+      <button type="button" id="next" class="pager next" aria-label="下一位" title="下一位">
+        <svg aria-hidden="true" viewBox="0 0 12 22"><path d="M9 0h3v5H9v4H6v4h3v4h3v5H9v-3H6v-3H3v-3H0V9h3V6h3V3h3z"/></svg>
+      </button>
+      <div class="who" aria-live="polite" aria-atomic="true"><h2 id="name"></h2><p id="role"></p></div>
+      <div id="detail"></div>
+    </section>
+    <section class="directory" aria-label="人物名录">
+      <div class="tabs" role="group" aria-label="选择名录">
+        <button type="button" aria-pressed="true">角色预设<small>32</small></button>
+        <button type="button" aria-pressed="false">领主<small>16</small></button>
+        <button type="button" aria-pressed="false">旅伴<small>8</small></button>
+        <button type="button" aria-pressed="false">亲友<small>8</small></button>
+        <button type="button" id="fit" aria-pressed="false" aria-controls="people" title="给最近选中的主角预设试眼型"><span>试眼型</span><small>16</small></button>
+      </div>
+      <div id="fit-note" hidden>
+        <b id="fitting"></b><span>试好后，在游戏里选同名预设和眼型。</span>
+        <button id="reset" type="button">用原眼型</button>
+      </div>
+      <div id="people" role="group" aria-label="选择人物"></div>
+    </section>
+    <section class="poses" aria-label="表情演示">
+      <div class="playback">
+        <h3>神情</h3>
+        <small>点选可定格</small>
+        <button class="toggle" type="button" id="play" aria-pressed="false">连播</button>
+      </div>
+      <div id="moods" role="group" aria-label="选择表情可定格查看"></div>
+    </section>
+  </div>
+  <noscript>请在允许本地 JavaScript 的浏览器中打开人物志。</noscript>
+  <footer>
+    <p>图中为正面像素贴图，游戏中还有立体发须和冠饰。</p>
+    <p>使用名称含 -emotes 的本机包时，实地按 <kbd>Y</kbd> 开轮盘，<kbd>]</kbd> 收势。</p>
+  </footer>
+</main>
+<img id="atlas" alt="" hidden src="data:image/png;base64,{{ATLAS}}">
+<img id="samples" alt="" hidden src="data:image/png;base64,{{EYES}}">
+<script type="application/json" id="folio">{{FOLIO}}</script>
+<script>
+(() => {
+  'use strict';
+  const byId = id => document.getElementById(id);
+  const data = JSON.parse(byId('folio').textContent);
+  const groups = [[0,data.presets],[data.presets,16],[data.presets+16,8],[data.presets+24,8]];
+  const tabs = Array.from(document.querySelectorAll('.tabs button'));
+  const labels = ['平时','眨眼','说话','圆唇','迎战','受伤','大笑','难过','疑惑','惊讶','担忧','轻声','询问','微笑'];
+  const stills = [], positions = groups.map(()=>0);
+  const atlas = byId('atlas'), grid = byId('people'), play = byId('play');
+  const samples = byId('samples');
+  const original = data.people.slice(0,data.presets).map(row => data.eyes.indexOf(row[1]));
+  const eyes = original.slice();
+  let fitting = false;
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  let group = 0, pose = 0, playing = !motion.matches, timer, step = 0;
+  const sequence = [
+    [0,1500],[1,130],[0,650],[2,180],[3,160],[2,190],[0,210],[3,150],[2,180],[0,300],
+    [13,760],[6,980],[13,410],[0,620],[8,520],[12,320],[8,650],[9,710],[0,650],[4,1050],[5,420],[7,1150],[10,580],[11,310],[10,210],[11,290],[10,710],[0,450],[1,130]
+  ];
+  const current = () => groups[group][0]+positions[group];
+  const el = (tag, text='') => {
+    const node = document.createElement(tag);
+    node.textContent = text;
+    return node;
+  };
+  function tile() {
+    const canvas = el('canvas');
+    canvas.width = canvas.height = 16;
+    canvas.setAttribute('aria-hidden','true');
+    return canvas;
+  }
+  function draw(canvas, person, frame, eye=eyes[person]) {
+    const ctx = canvas.getContext('2d');
+    ctx.imageSmoothingEnabled = false;
+    if (person < data.presets && eye !== original[person]) {
+      const strip = person*data.eyes.length+eye;
+      const x = ((strip%4)*labels.length+frame)*16;
+      ctx.drawImage(samples, x, Math.floor(strip/4)*16, 16,16, 0,0,16,16);
+    } else {
+      ctx.drawImage(atlas, frame*16, person*16, 16,16, 0,0,16,16);
+    }
+  }
+  function display(frame) {
+    pose = frame;
+    draw(byId('face'),current(),pose);
+    const description = group===0 ? ' · '+data.eyes[eyes[current()]] : '';
+    byId('face').setAttribute('aria-label',data.people[current()][0]+description+' · '+labels[pose]);
+    if (fitting) Array.from(grid.children).forEach((b,i)=>draw(b.firstElementChild,current(),pose,i));
+    stills.forEach((button,i) => button.setAttribute('aria-pressed',i===pose));
+  }
+  function animate() {
+    clearTimeout(timer);
+    if (!playing || document.hidden) return;
+    const [frame,delay] = sequence[step];
+    display(frame);
+    timer = setTimeout(() => {
+      step = (step+1)%sequence.length;
+      animate();
+    },delay);
+  }
+  function playback(on) {
+    playing = on;
+    play.textContent = on ? '暂停' : '连播';
+    play.setAttribute('aria-pressed',on);
+    step = sequence.findIndex(s => s[0]===pose);
+    animate();
+  }
+  function choose(i) {
+    const count = groups[group][1];
+    positions[group] = (i%count+count)%count;
+    const person = current(), row = data.people[person];
+    byId('name').textContent = row[0];
+    const detail = byId('detail');
+    if (group===0) {
+      byId('role').textContent = '角色预设  '+String(positions[0]+1).padStart(2,'0')+' / '+count;
+      const modified = eyes[person]!==original[person];
+      if (modified) byId('role').textContent += ' · 试选';
+      if (fitting) {
+        byId('fitting').textContent = row[0]+' · '+data.eyes[eyes[person]];
+        byId('reset').textContent = '还原'+row[1];
+        byId('reset').disabled = !modified;
+      }
+      const settings = el('dl');
+      data.fields.forEach((field,k) => {
+        const pair = el('div');
+        if (k===0 && modified) pair.dataset.modified = '';
+        pair.append(el('dt',field),el('dd',k===0?data.eyes[eyes[person]]:row[k+1]));
+        settings.append(pair);
+      });
+      detail.replaceChildren(settings);
+    } else {
+      byId('role').textContent = row[1]+' · '+(group===2?'《'+row[2]+'》':row[2]);
+      detail.replaceChildren(el('blockquote','“'+row[3]+'”'));
+    }
+    Array.from(grid.children).forEach((button,index) => {
+      const selected = index===(fitting?eyes[person]:positions[group]);
+      button.setAttribute('aria-pressed',selected);
+      button.tabIndex = selected?0:-1;
+    });
+    stills.forEach((button,index) => draw(button.firstElementChild,person,index));
+    if (playing) step = 0;
+    display(playing?0:pose);
+    animate();
+  }
+  function directory(id) {
+    fitting = id===groups.length;
+    group = fitting?0:id;
+    tabs.forEach((tab,i) => tab.setAttribute('aria-pressed',i===id));
+    byId('fit-note').hidden = !fitting;
+    grid.toggleAttribute('data-fit',fitting);
+    grid.setAttribute('aria-label',fitting?'试选眼型':'选择人物');
+    grid.dataset.group = String(group);
+    grid.replaceChildren();
+    const [start,count] = fitting?[0,data.eyes.length]:groups[group];
+    for (let i=0;i<count;i++) {
+      const row = data.people[start+i];
+      const button = el('button'), picture = tile(), caption = el('span',fitting?data.eyes[i]:row[0]);
+      button.type = 'button';
+      button.className = 'entry';
+      if (!fitting) draw(picture,start+i,0);
+      if (group!==0) caption.append(el('small',row[1]));
+      button.append(picture,caption);
+      button.onclick = e => {
+        selectTile(i);
+        const portrait = byId('portrait');
+        if (e.detail && portrait.getBoundingClientRect().top < -64) portrait.scrollIntoView({block:'start'});
+      };
+      grid.append(button);
+    }
+    choose(positions[group]);
+  }
+  function selectTile(i) {
+    if (!fitting) return choose(i);
+    const n = data.eyes.length;
+    eyes[current()] = (i%n+n)%n;
+    if (playing) { playback(false); pose=0; }
+    choose(positions[0]);
+  }
+  // Local links from the roster and the wheel point to a person, optionally a still.
+  function openEntry() {
+    let target;
+    try { target = decodeURIComponent(location.hash.slice(1)).split('/'); }
+    catch { target = []; }
+    const match = data.people.findIndex(row => row[0]===target[0]);
+    const index = Math.max(0,match);
+    const id = groups.findIndex(([start,count]) => index>=start && index<start+count);
+    const frame = match<0 ? -1 : labels.indexOf(target[1]);
+    positions[id] = index-groups[id][0];
+    pose = Math.max(0,frame);
+    playing = frame<0 && !motion.matches;
+    const trial = match>=0 && !id ? data.eyes.indexOf(target[2]) : -1;
+    if (trial>=0) eyes[match]=trial;
+    directory(trial>=0?groups.length:id);
+    playback(playing);
+  }
+  function start() {
+    labels.forEach((word,index) => {
+      const button = el('button');
+      button.type = 'button';
+      button.className = 'mood';
+      button.title = '定格查看'+word;
+      button.append(tile(),el('span',word));
+      button.onclick = () => { playback(false); display(index); };
+      stills.push(button);
+      byId('moods').append(button);
+    });
+    tabs.forEach((button,id) => button.onclick = () => directory(id));
+    byId('prev').onclick = () => choose(positions[group]-1);
+    byId('next').onclick = () => choose(positions[group]+1);
+    byId('reset').onclick = () => {
+      if (!fitting) return;
+      selectTile(original[current()]);
+      grid.children[eyes[current()]].focus({preventScroll:true});
+    };
+    grid.onkeydown = event => {
+      if (event.altKey || event.metaKey || event.ctrlKey) return;
+      const cols = getComputedStyle(grid).gridTemplateColumns.split(' ').length;
+      const pos = fitting ? eyes[current()] : positions[group];
+      const target = {ArrowLeft:pos-1, ArrowRight:pos+1, ArrowUp:pos-cols, ArrowDown:pos+cols,
+        Home:0, End:grid.children.length-1}[event.key];
+      if (typeof target !== 'number') return;
+      event.preventDefault();
+      selectTile(target);
+      grid.children[fitting?eyes[current()]:positions[group]].focus();
+    };
+    play.onclick = () => playback(!playing);
+    document.addEventListener('visibilitychange',animate);
+    motion.addEventListener?.('change',e => { if (e.matches) playback(false); });
+    window.addEventListener('hashchange',openEntry);
+    openEntry();
+  }
+  function loaded(image) {
+    return image.complete && image.naturalWidth ? Promise.resolve() :
+      new Promise(done=>image.addEventListener('load',done,{once:true}));
+  }
+  Promise.all([loaded(atlas),loaded(samples)]).then(start);
+})();
+</script>
+</body>
+</html>
