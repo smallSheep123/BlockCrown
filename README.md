@@ -6,7 +6,7 @@ Minecraft Java 版的中世纪单人战役模组。从青禾村的三名民兵�
 
 [开发顺序与验收条件](ROADMAP.md) · [三维旅行方案](方块与王冠_三维旅行设计草案.md) · [山路原型与使用方法](prototypes/road/README.md)
 
-[下载 0.3.6](https://github.com/smallSheep123/BlockCrown/releases/tag/v0.3.6) · [安装和按键](BlockCrown/README.md) · [设计书](BlockCrown/DESIGN.md) · [测试记录](BlockCrown/TESTING.md)
+[0.3.6 源码基线](https://github.com/smallSheep123/BlockCrown/tree/v0.3.6) · [安装和按键](BlockCrown/README.md) · [设计书](BlockCrown/DESIGN.md) · [测试记录](BlockCrown/TESTING.md)
 
 ## 当前进度
 
@@ -20,7 +20,7 @@ Minecraft Java 版的中世纪单人战役模组。从青禾村的三名民兵�
 
 ## 开始试玩
 
-在独立的 Forge 实例中，将 `blockcrown-0.3.6.jar` 放进 `mods`，再创建一个单人世界。种子 `143748` 对应开发时的测试地形。站稳下马后按 **M** 打开舆图，按 **L** 再按 **1** 可以先打一场不计战损的演武。升级前备份整个存档。
+预编译附件目前保存在发行草稿中。公开仓库可按下方步骤从源码构建。将得到的 `blockcrown-0.3.6.jar` 放进独立 Forge 实例的 `mods`，再创建一个单人世界。种子 `143748` 对应开发时的测试地形。站稳下马后按 **M** 打开舆图，按 **L** 再按 **1** 可以先打一场不计战损的演武。升级前备份整个存档。
 
 | 入口 | 用途 |
 | --- | --- |
@@ -47,4 +47,4 @@ Set-Location BlockCrown
 
 私人存档、账号设置、测试日志、本机启动器整合包、第三方动作模组与光影留在本机。可选组件的版本与配置见[动作和光影](BlockCrown/README.md#动作和光影)。
 
-根目录的「开始游玩」和「实机与配置」保留原开发机的入口布局，其中的 PCL 实例与整合包路径仅在原机可用。要离线查看整套图册，请从发行附件下载图册压缩包并解压到 `BlockCrown/release/`，打开 `gallery-0.3.6/index.html`。旧版画面中的按键以对应版本为准。
+根目录的「开始游玩」和「实机与配置」保留原开发机的入口布局，其中的 PCL 实例、完整图册和整合包路径仅在原机可用。公开仓库可直接查看[开局实景](BlockCrown/preview/0.3.6/实景)和[对白画面](BlockCrown/preview/0.3.6/对白)。旧版画面中的按键以对应版本为准。
